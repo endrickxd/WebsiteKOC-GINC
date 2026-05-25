@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Quote | KOC&G INC</title>
+  <meta name="description" content="Request pricing and details for glass, aluminum, and custom commercial architectural glazing systems from KOC&G INC.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <!-- GSAP Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  
+  <style>
+    .form-container-section {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mesh-glow mesh-glow-1"></div>
+  <div class="mesh-glow mesh-glow-2"></div>
+  <div class="mesh-glow mesh-glow-3"></div>
+
+  <nav class="nav-outer">
+    <div class="nav-inner">
+      <a href="/index.html" class="logo">
+        <img src="/assets/logo.svg" alt="KOC&G Logo" style="width: 28px; height: 28px;">
+        <span class="logo-text">KOC&G <span class="accent-text">INC</span></span>
+      </a>
+      <button class="nav-hamburger" id="nav-toggle" aria-label="Toggle Navigation">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="/index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+          <li><a href="/index.html#about" class="nav-link" data-i18n="nav.about">About Us</a></li>
+          <li><a href="/index.html#services" class="nav-link" data-i18n="nav.services">Services</a></li>
+          <li><a href="/index.html#portfolio" class="nav-link" data-i18n="nav.portfolio">Portfolio</a></li>
+          <li><a href="/index.html#team" class="nav-link" data-i18n="nav.team">Our Team</a></li>
+          <li><a href="/index.html#reviews" class="nav-link" data-i18n="nav.reviews">Reviews</a></li>
+          <li><a href="/index.html#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+        <button class="lang-toggle-btn" id="lang-toggle">
+          <i class="ph-light ph-translate"></i>
+          <span id="lang-text" data-i18n="nav.lang">ES</span>
+        </button>
+
+        <!-- Theme Toggle button -->
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="ph-light ph-moon" id="theme-icon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- FORM SECTION WITH CANVAS -->
+  <section class="form-container-section">
+    <canvas id="hero-canvas"></canvas>
+    
+    <div class="card-outer form-card animate-on-scroll in-view" style="max-width: 650px; width: 100%;">
+      <div class="card-inner p-10 flex-col">
+        <a href="/index.html" class="btn-text-only mb-6" style="font-size: 0.8rem;">
+          <i class="ph-light ph-arrow-left"></i> <span data-i18n="nav.home">Back to Home</span>
+        </a>
+        <span class="eyebrow" data-i18n="quote_form.tag">Request Pricing</span>
+        <h3 class="form-box-title mt-2" data-i18n="quote_form.title">Initiate Your Project</h3>
+        <p class="form-box-subtitle mt-2" data-i18n="quote_form.subtitle">Send us your project specifications, and our estimation team will reach out with a detailed quote.</p>
+        
+        <form id="quote-form" class="mt-8 flex-col">
+          <div class="form-group flex-col">
+            <label for="quote-name" class="form-label" data-i18n="quote_form.label_name">Full Name / Company Name</label>
+            <input type="text" id="quote-name" name="name" required class="form-input" data-i18n-placeholder="quote_form.label_name" placeholder="Full Name / Company Name">
+          </div>
+
+          <div class="form-group flex-col mt-4">
+            <label for="quote-email" class="form-label" data-i18n="quote_form.label_email">Email Address</label>
+            <input type="email" id="quote-email" name="email" required class="form-input" data-i18n-placeholder="quote_form.label_email" placeholder="Email Address">
+          </div>
+
+          <div class="form-row mt-4">
+            <div class="form-group flex-col w-50">
+              <label for="quote-phone" class="form-label" data-i18n="quote_form.label_phone">Phone Number</label>
+              <input type="tel" id="quote-phone" name="phone" class="form-input" data-i18n-placeholder="quote_form.label_phone" placeholder="Phone Number">
+            </div>
+            <div class="form-group flex-col w-50">
+              <label for="quote-type" class="form-label" data-i18n="quote_form.label_type">Project Glazing Type</label>
+              <select id="quote-type" name="projectType" required class="form-select">
+                <option value="" disabled selected data-i18n="quote_form.opt_select">Select a system type...</option>
+                <option value="Glass Systems" data-i18n="quote_form.opt_glass">Glass Systems</option>
+                <option value="Curtain Wall Systems" data-i18n="quote_form.opt_curtain">Curtain Wall Systems</option>
+                <option value="Storefront Systems" data-i18n="quote_form.opt_storefront">Storefront Systems</option>
+                <option value="Metal Panel Systems" data-i18n="quote_form.opt_panel">Metal Panel Systems</option>
+                <option value="Custom Specialized" data-i18n="quote_form.opt_custom">Custom / Specialized Work</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group flex-col mt-4">
+            <label for="quote-msg" class="form-label" data-i18n="quote_form.label_msg">Project Scope & Details</label>
+            <textarea id="quote-msg" name="message" required rows="4" class="form-input" data-i18n-placeholder="quote_form.label_msg" placeholder="Project Scope & Details"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary mt-8 w-full justify-center">
+            <span class="btn-text" data-i18n="quote_form.btn_submit">Request Quote</span>
+            <span class="btn-icon-wrapper">
+              <i class="ph-light ph-arrow-up-right"></i>
+            </span>
+          </button>
+          
+          <div id="quote-feedback" class="form-feedback mt-4 text-center"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

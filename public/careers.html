@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join the Elite | KOC&G INC</title>
+  <meta name="description" content="Apply for certified glazier, field foreman, estimator, or management positions at KOC&G INC.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <!-- GSAP Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  
+  <style>
+    .form-container-section {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mesh-glow mesh-glow-1"></div>
+  <div class="mesh-glow mesh-glow-2"></div>
+  <div class="mesh-glow mesh-glow-3"></div>
+
+  <!-- FLOATING NAVIGATION BAR -->
+  <nav class="nav-outer">
+    <div class="nav-inner">
+      <a href="/index.html" class="logo">
+        <img src="/assets/logo.svg" alt="KOC&G Logo" style="width: 28px; height: 28px;">
+        <span class="logo-text">KOC&G <span class="accent-text">INC</span></span>
+      </a>
+      <button class="nav-hamburger" id="nav-toggle" aria-label="Toggle Navigation">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="/index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+          <li><a href="/index.html#about" class="nav-link" data-i18n="nav.about">About Us</a></li>
+          <li><a href="/index.html#services" class="nav-link" data-i18n="nav.services">Services</a></li>
+          <li><a href="/index.html#portfolio" class="nav-link" data-i18n="nav.portfolio">Portfolio</a></li>
+          <li><a href="/index.html#team" class="nav-link" data-i18n="nav.team">Our Team</a></li>
+          <li><a href="/index.html#reviews" class="nav-link" data-i18n="nav.reviews">Reviews</a></li>
+          <li><a href="/index.html#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+        <button class="lang-toggle-btn" id="lang-toggle">
+          <i class="ph-light ph-translate"></i>
+          <span id="lang-text" data-i18n="nav.lang">ES</span>
+        </button>
+
+        <!-- Theme Toggle button -->
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="ph-light ph-moon" id="theme-icon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- FORM SECTION -->
+  <section class="form-container-section">
+    <canvas id="hero-canvas"></canvas>
+    
+    <div class="card-outer form-card animate-on-scroll in-view" style="max-width: 650px; width: 100%;">
+      <div class="card-inner p-10 flex-col">
+        <a href="/index.html" class="btn-text-only mb-6" style="font-size: 0.8rem;">
+          <i class="ph-light ph-arrow-left"></i> <span data-i18n="nav.home">Back to Home</span>
+        </a>
+        <span class="eyebrow" data-i18n="careers.tag">Join the Elite</span>
+        <h3 class="form-box-title mt-2" data-i18n="careers.title">Build Your Future With Us</h3>
+        <p class="form-box-subtitle mt-2" data-i18n="careers.subtitle">We are always seeking certified ironworkers, glaziers, estimators, and project managers to join our ranks.</p>
+        
+        <form id="career-form" class="mt-8 flex-col" enctype="multipart/form-data">
+          <div class="form-group flex-col">
+            <label for="career-name" class="form-label" data-i18n="careers.label_name">Full Name</label>
+            <input type="text" id="career-name" name="name" required class="form-input" data-i18n-placeholder="careers.label_name" placeholder="Full Name">
+          </div>
+
+          <div class="form-row mt-4">
+            <div class="form-group flex-col w-50">
+              <label for="career-email" class="form-label" data-i18n="careers.label_email">Email Address</label>
+              <input type="email" id="career-email" name="email" required class="form-input" data-i18n-placeholder="careers.label_email" placeholder="Email Address">
+            </div>
+            <div class="form-group flex-col w-50">
+              <label for="career-phone" class="form-label" data-i18n="careers.label_phone">Phone Number</label>
+              <input type="tel" id="career-phone" name="phone" class="form-input" data-i18n-placeholder="careers.label_phone" placeholder="Phone Number">
+            </div>
+          </div>
+
+          <div class="form-group flex-col mt-4">
+            <label for="career-position" class="form-label" data-i18n="careers.label_position">Desired Position</label>
+            <select id="career-position" name="position" required class="form-select">
+              <option value="" disabled selected data-i18n="quote_form.opt_select">Select position...</option>
+              <option value="Glazier / Installer" data-i18n="careers.opt_glazier">Glazier / Installer</option>
+              <option value="Field Foreman" data-i18n="careers.opt_foreman">Field Foreman</option>
+              <option value="Estimator / Project Manager" data-i18n="careers.opt_estimator">Estimator / Project Manager</option>
+              <option value="Apprentice / Laborer" data-i18n="careers.opt_helper">Apprentice / Laborer</option>
+            </select>
+          </div>
+
+          <div class="form-group flex-col mt-4">
+            <label for="career-msg" class="form-label" data-i18n="careers.label_msg">Cover Letter / Background</label>
+            <textarea id="career-msg" name="message" rows="3" class="form-input" data-i18n-placeholder="careers.label_msg" placeholder="Cover Letter / Background"></textarea>
+          </div>
+
+          <!-- File upload zone -->
+          <div class="form-group flex-col mt-4">
+            <label class="form-label" data-i18n="careers.label_resume">Resume (PDF format only, Max 5MB)</label>
+            <div class="upload-zone card-outer" id="upload-zone">
+              <div class="card-inner upload-inner p-6 flex-col items-center justify-center text-center">
+                <i class="ph-light ph-file-pdf upload-icon"></i>
+                <span class="upload-zone-text mt-2">Drag file here or <span class="accent-text cursor-pointer">browse</span></span>
+                <span class="upload-filename mt-2 text-xs opacity-60"></span>
+                <input type="file" id="career-file" name="resume" accept=".pdf" required class="hidden-file-input">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary mt-8 w-full justify-center">
+            <span class="btn-text" data-i18n="careers.btn_submit">Submit Application</span>
+            <span class="btn-icon-wrapper">
+              <i class="ph-light ph-upload-simple"></i>
+            </span>
+          </button>
+          
+          <div id="career-feedback" class="form-feedback mt-4 text-center"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

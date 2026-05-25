@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="35%" stop-color="#d1dce8" />
+      <stop offset="70%" stop-color="#b0c4de" />
+      <stop offset="100%" stop-color="#6b7c96" />
+    </linearGradient>
+  </defs>
+  <!-- Structural Glass Facets (Geometric Prism) -->
+  <polygon points="50,12 85,32 85,68 50,88 15,68 15,32" fill="rgba(8, 16, 28, 0.6)" stroke="url(#metalGrad)" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Internal facets lines -->
+  <line x1="50" y1="12" x2="50" y2="88" stroke="url(#metalGrad)" stroke-width="2" stroke-opacity="0.8"/>
+  <line x1="15" y1="32" x2="85" y2="32" stroke="url(#metalGrad)" stroke-width="2" stroke-opacity="0.8"/>
+  <line x1="15" y1="68" x2="85" y2="68" stroke="url(#metalGrad)" stroke-width="2" stroke-opacity="0.8"/>
+  
+  <line x1="15" y1="32" x2="50" y2="88" stroke="url(#metalGrad)" stroke-width="1.5" stroke-opacity="0.6"/>
+  <line x1="85" y1="32" x2="50" y2="88" stroke="url(#metalGrad)" stroke-width="1.5" stroke-opacity="0.6"/>
+  <line x1="15" y1="68" x2="50" y2="12" stroke="url(#metalGrad)" stroke-width="1.5" stroke-opacity="0.6"/>
+  <line x1="85" y1="68" x2="50" y2="12" stroke="url(#metalGrad)" stroke-width="1.5" stroke-opacity="0.6"/>
+</svg>

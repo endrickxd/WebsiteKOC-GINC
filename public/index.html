@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOC&G INC | Building the Future - Glass & Aluminum Installation</title>
+  
+  
+  <meta name="description" content="KOC&G INC is a premier glass and aluminum installation company. We design and install high-end commercial curtain walls, storefronts, and specialized metal architectural panel systems.">
+  <meta name="keywords" content="glass installation, aluminum installation, curtain wall, storefront, architectural glazing, metal panels, building facade, commercial glazing">
+  <meta name="author" content="KOC&G INC">
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KOC&G INC | Glass & Aluminum Installation">
+  <meta property="og:description" content="Engineering transparency and strength. Premier curtain wall and architectural glazing systems.">
+  <meta property="og:image" content="/assets/logo-full.jpg">
+  
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KOC&G INC | Building the Future">
+  <meta name="twitter:description" content="Engineering transparency and strength. Premier curtain wall and architectural glazing systems.">
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  
+  <link rel="stylesheet" href="css/style.css">
+  
+  
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+</head>
+<body>
+
+  
+  <div class="mesh-glow mesh-glow-1"></div>
+  <div class="mesh-glow mesh-glow-2"></div>
+  <div class="mesh-glow mesh-glow-3"></div>
+
+  
+  <nav class="nav-outer">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <img src="assets/logo.svg" alt="KOC&G Logo" style="width: 28px; height: 28px;">
+        <span class="logo-text">KOC&G <span class="accent-text">INC</span></span>
+      </a>
+
+      
+      <button class="nav-hamburger" id="nav-toggle" aria-label="Toggle Navigation">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+      </button>
+
+      
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link active" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="nav.about">About Us</a></li>
+          <li><a href="#services" class="nav-link" data-i18n="nav.services">Services</a></li>
+          <li><a href="#portfolio" class="nav-link" data-i18n="nav.portfolio">Portfolio</a></li>
+          <li><a href="#team" class="nav-link" data-i18n="nav.team">Our Team</a></li>
+          <li><a href="#reviews" class="nav-link" data-i18n="nav.reviews">Reviews</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+        
+        
+        <button class="lang-toggle-btn" id="lang-toggle">
+          <i class="ph-light ph-translate"></i>
+          <span id="lang-text" data-i18n="nav.lang">ES</span>
+        </button>
+
+        
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="ph-light ph-moon" id="theme-icon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  
+  <section id="hero" class="hero-section">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-split-grid container">
+      
+      <div class="hero-content text-left">
+        <div class="eyebrow" data-i18n="hero.tag">Premier Glazing & Aluminum Solutions</div>
+        <h1 class="hero-title" data-i18n="hero.title">Building the Future in Glass & Aluminum</h1>
+        <p class="hero-desc" data-i18n="hero.subtitle">
+          KOC&G INC delivers state-of-the-art curtain walls, commercial storefronts, and architectural metal systems engineered to stand the test of time.
+        </p>
+        <div class="hero-ctas">
+          
+          <a href="/quote.html" class="btn-primary btn-glowing">
+            <span class="btn-text" data-i18n="hero.cta_quote">Get a Free Quote</span>
+            <span class="btn-icon-wrapper">
+              <i class="ph-light ph-arrow-up-right"></i>
+            </span>
+          </a>
+          <a href="#portfolio" class="btn-secondary" data-i18n="hero.cta_portfolio">View Portfolio</a>
+        </div>
+      </div>
+
+      
+      <div class="hero-logo-showcase animate-on-scroll">
+        <img src="assets/hero-logo.jpg" alt="KOC&G INC Logo" class="hero-logo-image hero-circular-logo">
+      </div>
+    </div>
+    
+    
+    <a href="#about" class="scroll-down" aria-label="Scroll Down">
+      <i class="ph-light ph-arrow-down"></i>
+    </a>
+  </section>
+
+  
+  <section id="about" class="about-section py-32 container">
+    <div class="section-header">
+      <span class="eyebrow" data-i18n="about.tag">Who We Are</span>
+      <h2 class="section-title" data-i18n="about.title">Engineering Transparency & Strength</h2>
+    </div>
+
+    <div class="about-bento-grid">
+      
+      <div class="bento-card span-8 card-outer">
+        <div class="card-inner p-10 flex-col">
+          <div class="icon-circle mb-6">
+            <i class="ph-light ph-buildings"></i>
+          </div>
+          <p class="about-text" data-i18n="about.desc1">
+            At KOC&G INC, we merge architectural vision with technical execution. With years of experience installing high-performance glass and aluminum, we turn design blueprints into striking physical realities.
+          </p>
+          <p class="about-text mt-4 opacity-70" data-i18n="about.desc2">
+            Our team works side-by-side with general contractors, architects, and building owners to deliver projects that meet the highest standards of safety, thermal performance, and modern aesthetics.
+          </p>
+        </div>
+      </div>
+
+      
+      <div class="bento-card span-4 card-outer accent-card-outer">
+        <div class="card-inner p-10 flex-col justify-center">
+          <h3 class="values-header" data-i18n="about.values_title">Our Core Values</h3>
+          <div class="metallic-line mt-4"></div>
+          <div class="values-grid-subtitle mt-6">
+            <span class="accent-text" style="font-weight: 700;">KOC&G INC</span><br>Building the Future
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="bento-card span-3 card-outer">
+        <div class="card-inner p-8">
+          <h4 class="value-title" data-i18n="about.value_trust_title">Trust</h4>
+          <p class="value-desc" data-i18n="about.value_trust_desc">Transparency and integrity in every contract, communication, and structural connection we build.</p>
+        </div>
+      </div>
+
+      
+      <div class="bento-card span-3 card-outer">
+        <div class="card-inner p-8">
+          <h4 class="value-title" data-i18n="about.value_professionalism_title">Professionalism</h4>
+          <p class="value-desc" data-i18n="about.value_professionalism_desc">Highly skilled union-caliber installers executing every detail with elite discipline.</p>
+        </div>
+      </div>
+
+      
+      <div class="bento-card span-3 card-outer">
+        <div class="card-inner p-8">
+          <h4 class="value-title" data-i18n="about.value_safety_title">Safety First</h4>
+          <p class="value-desc" data-i18n="about.value_safety_desc">Strict adherence to OSHA regulations, ensuring safe jobsites and structurally sound installations.</p>
+        </div>
+      </div>
+
+      
+      <div class="bento-card span-3 card-outer">
+        <div class="card-inner p-8">
+          <h4 class="value-title" data-i18n="about.value_precision_title">Extreme Precision</h4>
+          <p class="value-desc" data-i18n="about.value_precision_desc">Lasers and micrometers dictate our alignments. We work to strict tolerances, ensuring perfect fits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="services" class="services-section py-32 container">
+    <div class="section-header">
+      <span class="eyebrow" data-i18n="services.tag">What We Do</span>
+      <h2 class="section-title" data-i18n="services.title">Architectural Glazing Systems</h2>
+      <p class="section-subtitle" data-i18n="services.subtitle">We specialize in the engineering, fabrication, and installation of premium commercial envelope systems.</p>
+    </div>
+
+    <div class="services-grid mt-16">
+      
+      <div class="card-outer service-card animate-on-scroll">
+        <div class="card-inner p-8">
+          <div class="service-icon">
+            <i class="ph-light ph-shapes"></i>
+          </div>
+          <h3 class="service-card-title" data-i18n="services.s1_title">Glass Systems</h3>
+          <p class="service-card-desc" data-i18n="services.s1_desc">High-performance double/triple glazed units, structural glass fins, spider fittings, glass canopies, and safety glass solutions tailored for optimal thermal insulation.</p>
+        </div>
+      </div>
+
+      
+      <div class="card-outer service-card animate-on-scroll">
+        <div class="card-inner p-8">
+          <div class="service-icon">
+            <i class="ph-light ph-squares-four"></i>
+          </div>
+          <h3 class="service-card-title" data-i18n="services.s2_title">Curtain Wall Systems</h3>
+          <p class="service-card-desc" data-i18n="services.s2_desc">Unitized and stick-built aluminum curtain walls engineered to handle high wind-loads, thermal expansion, and seismic activities for commercial skyscrapers.</p>
+        </div>
+      </div>
+
+      
+      <div class="card-outer service-card animate-on-scroll">
+        <div class="card-inner p-8">
+          <div class="service-icon">
+            <i class="ph-light ph-door"></i>
+          </div>
+          <h3 class="service-card-title" data-i18n="services.s3_title">Storefront Systems</h3>
+          <p class="service-card-desc" data-i18n="services.s3_desc">Premium aluminum storefront entrances, heavy-duty commercial doors, and automated entryway systems that elevate street-level design and customer experience.</p>
+        </div>
+      </div>
+
+      
+      <div class="card-outer service-card animate-on-scroll">
+        <div class="card-inner p-8">
+          <div class="service-icon">
+            <i class="ph-light ph-grid-nine"></i>
+          </div>
+          <h3 class="service-card-title" data-i18n="services.s4_title">Panel Systems</h3>
+          <p class="service-card-desc" data-i18n="services.s4_desc">Aluminum Composite Panels (ACM/ACP), rainscreen cladding, and insulated metal panels providing thermal envelopes and sleek, modern building facades.</p>
+        </div>
+      </div>
+
+      
+      <div class="card-outer service-card animate-on-scroll">
+        <div class="card-inner p-8">
+          <div class="service-icon">
+            <i class="ph-light ph-cube"></i>
+          </div>
+          <h3 class="service-card-title" data-i18n="services.s5_title">Specialized Work</h3>
+          <p class="service-card-desc" data-i18n="services.s5_desc">Custom interior glass partitions, glass balustrades, skylights, acoustic glazing, and complex architectural metal works demanding bespoke field engineering.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="featured-projects" class="featured-section py-32 container animate-on-scroll">
+    <div class="section-header">
+      <span class="eyebrow" data-i18n="featured.tag">Featured Works</span>
+      <h2 class="section-title" data-i18n="featured.title">Precision Architecture</h2>
+      <p class="section-subtitle" data-i18n="featured.subtitle">Discover our handpicked architectural glass and aluminum milestones, randomized on every visit.</p>
+    </div>
+    
+    <div class="featured-grid mt-16" id="featured-grid">
+      
+    </div>
+  </section>
+
+  
+  <section id="portfolio" class="portfolio-section py-32 container">
+    <div class="section-header">
+      <span class="eyebrow" data-i18n="portfolio.tag">Our Work</span>
+      <h2 class="section-title" data-i18n="portfolio.title">Iconic Structural Milestones</h2>
+      <p class="section-subtitle" data-i18n="portfolio.subtitle">Explore our recently completed commercial and high-end residential architectural installations.</p>
+    </div>
+
+    
+    <div class="portfolio-carousel-wrapper mt-16">
+      <div class="portfolio-carousel" id="portfolio-carousel">
+        
+      </div>
+      
+      
+      <div class="carousel-controls mt-10">
+        <button class="ctrl-btn prev" id="carousel-prev" aria-label="Previous Slide">
+          <i class="ph-light ph-caret-left"></i>
+        </button>
+        <div class="carousel-progress-container">
+          <div class="carousel-progress-fill" id="carousel-progress-fill"></div>
+        </div>
+        <span class="carousel-counter" id="carousel-counter">01 / 80</span>
+        <button class="ctrl-btn next" id="carousel-next" aria-label="Next Slide">
+          <i class="ph-light ph-caret-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="lightbox" id="portfolio-lightbox" role="dialog" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">
+      <i class="ph-light ph-x"></i>
+    </button>
+    <div class="lightbox-content card-outer">
+      <div class="card-inner p-6 flex-col">
+        <div class="lightbox-media" id="lightbox-media-container">
+          
+        </div>
+        <div class="lightbox-details mt-6">
+          <span class="eyebrow" id="lightbox-eyebrow">Project Spec</span>
+          <h3 class="lightbox-title mt-2" id="lightbox-title">Skyline Heights Corporate Tower</h3>
+          <p class="lightbox-desc mt-4" id="lightbox-desc">Unitized glass curtain wall system with thermal break.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <section id="operations-video" class="video-section py-32 container animate-on-scroll">
+    <div class="section-header">
+      <span class="eyebrow">Operations in Motion</span>
+      <h2 class="section-title">Precision Engineering in Real Time</h2>
+      <p class="section-subtitle">Watch our glazing crew handle heavy structural curtain wall panels with surgical precision in the field.</p>
+    </div>
+
+    
+    <div class="card-outer video-card-outer mt-16">
+      <div class="card-inner p-3 flex-col">
+        <div class="video-player-wrapper">
+          <video 
+            id="company-video" 
+            class="company-video" 
+            poster="/assets/project1.jpg" 
+            src="https://assets.mixkit.co/videos/preview/mixkit-skyscrapers-in-a-modern-city-4318-large.mp4" 
+            loop 
+            muted 
+            playsinline>
+          </video>
+          
+          <div class="video-controls-overlay" id="video-overlay">
+            <button class="video-play-btn" id="video-play-btn" aria-label="Play Video">
+              <i class="ph-fill ph-play"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="team" class="team-section py-32 container">
+    <div class="section-header">
+      <span class="eyebrow" data-i18n="team.tag">Leadership & Field Force</span>
+      <h2 class="section-title" data-i18n="team.title">The Experts Behind the Structure</h2>
+      <p class="section-subtitle" data-i18n="team.subtitle">Our team brings decades of combined engineering, installation, and project management expertise.</p>
+    </div>
+
+    <div class="team-grid mt-16">
+      
+      <div class="team-card card-outer animate-on-scroll">
+        <div class="card-inner p-6 flex-col items-center text-center">
+          <div class="team-avatar">
+            <svg viewBox="0 0 100 100" class="avatar-svg">
+              <circle cx="50" cy="40" r="20" fill="none" stroke="#b0c4de" stroke-width="2"/>
+              <path d="M20,80 C20,60 30,55 50,55 C70,55 80,60 80,80" fill="none" stroke="#b0c4de" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="team-name mt-6">Arthur K. O'Connor</h3>
+          <span class="team-role mt-2" data-i18n="team.t1_role">Chief Executive Officer & Founder</span>
+        </div>
+      </div>
+
+      
+      <div class="team-card card-outer animate-on-scroll">
+        <div class="card-inner p-6 flex-col items-center text-center">
+          <div class="team-avatar">
+            <svg viewBox="0 0 100 100" class="avatar-svg">
+              <circle cx="50" cy="40" r="20" fill="none" stroke="#b0c4de" stroke-width="2"/>
+              <path d="M20,80 C20,60 30,55 50,55 C70,55 80,60 80,80" fill="none" stroke="#b0c4de" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="team-name mt-6">George G. Graham</h3>
+          <span class="team-role mt-2" data-i18n="team.t2_role">Director of Field Operations</span>
+        </div>
+      </div>
+
+      
+      <div class="team-card card-outer animate-on-scroll">
+        <div class="card-inner p-6 flex-col items-center text-center">
+          <div class="team-avatar">
+            <svg viewBox="0 0 100 100" class="avatar-svg">
+              <circle cx="50" cy="40" r="20" fill="none" stroke="#b0c4de" stroke-width="2"/>
+              <path d="M20,80 C20,60 30,55 50,55 C70,55 80,60 80,80" fill="none" stroke="#b0c4de" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="team-name mt-6">Sarah Lin, PE</h3>
+          <span class="team-role mt-2" data-i18n="team.t3_role">Lead Structural Engineer</span>
+        </div>
+      </div>
+
+      
+      <div class="team-card card-outer animate-on-scroll">
+        <div class="card-inner p-6 flex-col items-center text-center">
+          <div class="team-avatar">
+            <svg viewBox="0 0 100 100" class="avatar-svg">
+              <circle cx="50" cy="40" r="20" fill="none" stroke="#b0c4de" stroke-width="2"/>
+              <path d="M20,80 C20,60 30,55 50,55 C70,55 80,60 80,80" fill="none" stroke="#b0c4de" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="team-name mt-6">Marcus Vance</h3>
+          <span class="team-role mt-2" data-i18n="team.t4_role">Senior Estimator & Project Manager</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="reviews" class="reviews-section py-32 container">
+    <div class="section-header">
+      <span class="eyebrow" data-i18n="reviews.tag">Client Feedback</span>
+      <h2 class="section-title" data-i18n="reviews.title">Trusted by Building Leaders</h2>
+      <p class="section-subtitle" data-i18n="reviews.subtitle">Here is what general contractors and architectural firms say about KOC&G INC.</p>
+    </div>
+
+    <div class="reviews-split-grid mt-16">
+      
+      <div class="reviews-list-container flex-col">
+        <div id="reviews-feed" class="reviews-feed">
+          <div class="reviews-loading">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="card-outer add-review-card h-max">
+        <div class="card-inner p-8 flex-col">
+          <h3 class="reviews-form-title" data-i18n="reviews.write_title">Leave a Review</h3>
+          <form id="review-form" class="mt-6 flex-col">
+            <div class="form-group flex-col">
+              <label for="review-name" class="form-label" data-i18n="reviews.label_name">Full Name / Company</label>
+              <input type="text" id="review-name" name="name" required class="form-input" data-i18n-placeholder="reviews.label_name" placeholder="Full Name / Company">
+            </div>
+
+            
+            <div class="form-group flex-col mt-4">
+              <label class="form-label" data-i18n="reviews.label_stars">Rating</label>
+              <div class="stars-selector" id="stars-selector">
+                <button type="button" class="star-btn" data-value="1"><i class="ph-fill ph-star"></i></button>
+                <button type="button" class="star-btn" data-value="2"><i class="ph-fill ph-star"></i></button>
+                <button type="button" class="star-btn" data-value="3"><i class="ph-fill ph-star"></i></button>
+                <button type="button" class="star-btn" data-value="4"><i class="ph-fill ph-star"></i></button>
+                <button type="button" class="star-btn active" data-value="5"><i class="ph-fill ph-star"></i></button>
+                <input type="hidden" id="review-stars-input" name="stars" value="5">
+              </div>
+            </div>
+
+            <div class="form-group flex-col mt-4">
+              <label for="review-comment" class="form-label" data-i18n="reviews.label_comment">Review Message</label>
+              <textarea id="review-comment" name="comment" required rows="4" class="form-input" data-i18n-placeholder="reviews.label_comment" placeholder="Review Message"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary mt-6 w-full justify-center">
+              <span class="btn-text" data-i18n="reviews.submit">Submit Review</span>
+              <span class="btn-icon-wrapper">
+                <i class="ph-light ph-paper-plane"></i>
+              </span>
+            </button>
+            
+            <div id="review-feedback" class="form-feedback mt-4 text-center"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="portals" class="portals-section py-32 container">
+    <div class="forms-split-grid">
+      
+      <div class="card-outer portal-card animate-on-scroll">
+        <div class="card-inner p-10 flex-col justify-between">
+          <div class="flex-col">
+            <span class="eyebrow" data-i18n="quote_form.tag">Request Pricing</span>
+            <h3 class="form-box-title mt-2" data-i18n="quote_form.title">Initiate Your Project</h3>
+            <p class="form-box-subtitle mt-4" data-i18n="quote_form.subtitle">Send us your project specifications, and our estimation team will reach out with a detailed quote.</p>
+          </div>
+          <a href="/quote.html" class="btn-primary btn-glowing mt-8 w-max">
+            <span class="btn-text" data-i18n="quote_form.btn_submit">Request Quote</span>
+            <span class="btn-icon-wrapper">
+              <i class="ph-light ph-arrow-up-right"></i>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      
+      <div class="card-outer portal-card animate-on-scroll">
+        <div class="card-inner p-10 flex-col justify-between">
+          <div class="flex-col">
+            <span class="eyebrow" data-i18n="careers.tag">Join the Elite</span>
+            <h3 class="form-box-title mt-2" data-i18n="careers.title">Build Your Future With Us</h3>
+            <p class="form-box-subtitle mt-4" data-i18n="careers.subtitle">We are always seeking certified ironworkers, glaziers, estimators, and project managers to join our ranks.</p>
+          </div>
+          <a href="/careers.html" class="btn-primary btn-glowing mt-8 w-max">
+            <span class="btn-text" data-i18n="careers.btn_submit">Submit Application</span>
+            <span class="btn-icon-wrapper">
+              <i class="ph-light ph-arrow-up-right"></i>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contact" class="contact-section py-32 container">
+    <div class="section-header">
+      <span class="eyebrow" data-i18n="contact.tag">Get In Touch</span>
+      <h2 class="section-title" data-i18n="contact.title">Let's Collaborate</h2>
+      <p class="section-subtitle" data-i18n="contact.subtitle">Contact us via email, phone, or WhatsApp.</p>
+    </div>
+
+    <div class="contact-grid-centered mt-16">
+      
+      <div class="card-outer contact-item-card animate-on-scroll">
+        <div class="card-inner p-8 flex items-center">
+          <div class="icon-circle mr-6">
+            <i class="ph-light ph-phone"></i>
+          </div>
+          <div class="contact-card-info">
+            <h4 class="contact-info-title" data-i18n="contact.phone_title">Call Direct</h4>
+            <a href="tel:+5045160006" class="contact-info-desc mt-1 block hover-link" data-i18n="contact.phone_desc">+504 516-0006</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="card-outer contact-item-card animate-on-scroll">
+        <div class="card-inner p-8 flex items-center">
+          <div class="icon-circle mr-6">
+            <i class="ph-light ph-envelope-simple"></i>
+          </div>
+          <div class="contact-card-info">
+            <h4 class="contact-info-title" data-i18n="contact.email_title">Project Bids & Inquiries</h4>
+            <a href="mailto:kocyg@icloud.com" class="contact-info-desc mt-1 block hover-link" data-i18n="contact.email_desc">kocyg@icloud.com</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="card-outer contact-item-card animate-on-scroll">
+        <div class="card-inner p-8 flex items-center">
+          <div class="icon-circle mr-6" style="color: #25d366; background: rgba(37, 211, 102, 0.08); border-color: rgba(37, 211, 102, 0.2);">
+            <i class="ph-light ph-whatsapp-logo"></i>
+          </div>
+          <div class="contact-card-info">
+            <h4 class="contact-info-title" data-i18n="contact.whatsapp_title">WhatsApp Chat</h4>
+            <a href="https://wa.me/+5045160006" target="_blank" rel="noopener noreferrer" class="contact-info-desc mt-1 block hover-link" data-i18n="contact.whatsapp_desc">Chat with an Expert</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer py-16 mt-20">
+    <div class="container footer-content flex justify-between items-center">
+      <div class="footer-left flex-col">
+        <div class="logo">
+          <img src="assets/logo.svg" alt="KOC&G Logo" style="width: 24px; height: 24px; margin-right: 8px; vertical-align: middle;">
+          <span class="logo-text">KOC&G <span class="accent-text">INC</span></span>
+        </div>
+        <p class="footer-copy mt-4">&copy; 2026 KOC&G INC. <span data-i18n="footer.rights">All rights reserved.</span></p>
+      </div>
+      <div class="footer-right text-right">
+        <div class="footer-tagline" data-i18n="footer.design">Designed by Endric DEV.</div>
+        <div class="social-links mt-4">
+          <a href="#" aria-label="LinkedIn"><i class="ph-light ph-linkedin-logo"></i></a>
+          <a href="#" aria-label="Instagram"><i class="ph-light ph-instagram-logo"></i></a>
+          <a href="#" aria-label="YouTube"><i class="ph-light ph-youtube-logo"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="faq-btn-floating" id="faq-btn-floating" aria-label="Frequently Asked Questions" aria-haspopup="dialog" aria-controls="faq-drawer">
+    <i class="ph-light ph-question"></i>
+    <span class="faq-tooltip" data-i18n="faq.tooltip">Frequently Asked Questions</span>
+  </button>
+
+  <a href="https://wa.me/+5045160006" class="whatsapp-btn-floating" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <i class="ph-fill ph-whatsapp-logo"></i>
+    <span class="whatsapp-tooltip" data-i18n="contact.whatsapp_desc">Chat with an Expert</span>
+  </a>
+
+  <div class="faq-drawer-overlay" id="faq-drawer-overlay"></div>
+  <div class="faq-drawer" id="faq-drawer" role="dialog" aria-modal="true" aria-labelledby="faq-drawer-title" aria-hidden="true">
+    <div class="faq-drawer-header">
+      <h2 id="faq-drawer-title" class="faq-drawer-title" data-i18n="faq.title">Frequently Asked Questions</h2>
+      <button class="faq-drawer-close" id="faq-drawer-close" aria-label="Close FAQ Menu">
+        <i class="ph-light ph-x"></i>
+      </button>
+    </div>
+    <div class="faq-drawer-content">
+      <div class="faq-accordion" id="faq-accordion"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
