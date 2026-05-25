@@ -2033,3 +2033,54 @@ body.light-theme .faq-item:hover, body.light-theme .faq-item.active {
   line-height: 1.6;
 }
 
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2.5rem;
+  width: 100%;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.filter-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+body.light-theme .filter-btn {
+  background: rgba(5, 10, 17, 0.02);
+}
+
+.filter-btn:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent-metallic);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.light-theme .filter-btn:hover {
+  background: rgba(5, 10, 17, 0.05);
+}
+
+.filter-btn.active {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+body.light-theme .filter-btn.active {
+  color: var(--text-dark);
+}

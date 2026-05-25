@@ -62,7 +62,19 @@
     "item3_title": "The Glass Pavilion",
     "item3_desc": "Bespoke structural glass fins and heavy-duty steel spider fittings.",
     "item4_title": "Apex Innovation Campus",
-    "item4_desc": "Rainscreen ACM cladding panels and insulated metal facades."
+    "item4_desc": "Rainscreen ACM cladding panels and insulated metal facades.",
+    "explore_gallery": "Explore Full Gallery",
+    "back_portfolio": "Back to Portfolio"
+  },
+  "gallery": {
+    "title": "Architectural Work Gallery",
+    "subtitle": "A curated showcase of our commercial and structural installations.",
+    "all": "All Works",
+    "curtain": "Curtain Walls",
+    "storefront": "Storefronts",
+    "glass": "Glass Systems",
+    "panels": "Metal Panels",
+    "custom": "Specialized"
   },
   "team": {
     "tag": "Leadership & Field Force",

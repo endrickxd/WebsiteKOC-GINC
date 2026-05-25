@@ -62,7 +62,19 @@
     "item3_title": "El Pabellón de Vidrio",
     "item3_desc": "Costillas de vidrio estructural personalizadas y herrajes tipo araña de acero de alta resistencia.",
     "item4_title": "Campus de Innovación Apex",
-    "item4_desc": "Paneles de revestimiento ACM ventilados y fachadas metálicas aislantes."
+    "item4_desc": "Paneles de revestimiento ACM ventilados y fachadas metálicas aislantes.",
+    "explore_gallery": "Explorar Galería Completa",
+    "back_portfolio": "Volver a Portafolio"
+  },
+  "gallery": {
+    "title": "Galería de Obras Arquitectónicas",
+    "subtitle": "Una muestra curada de nuestras instalaciones comerciales y estructurales.",
+    "all": "Todas las Obras",
+    "curtain": "Muros Cortina",
+    "storefront": "Fachadas",
+    "glass": "Sistemas de Vidrio",
+    "panels": "Paneles Metálicos",
+    "custom": "Especiales"
   },
   "team": {
     "tag": "Liderazgo y Fuerza de Campo",

@@ -111,6 +111,11 @@ document.addEventListener('DOMContentLoaded', () => {
         renderFeaturedProjects(lang);
       }
       
+      if (typeof window.renderGallery === 'function') {
+        const activeFilterBtn = document.querySelector('.filter-btn.active');
+        const activeFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
+        window.renderGallery(lang, activeFilter);
+      }
       
       fetchReviews();
 
@@ -354,32 +359,309 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightbox = document.getElementById('portfolio-lightbox');
   const lightboxClose = document.getElementById('lightbox-close');
   
-  const totalSlides = 5;
+  const allProjects = [
+    {
+      imgId: 7,
+      category: "curtain",
+      en: { title: "Skyline Corporate Tower", desc: "Installation of a high-performance double-glazed thermo-acoustic curtain wall, maximizing the building's energy efficiency." },
+      es: { title: "Torre Corporativa Skyline", desc: "Instalación de muro cortina con vidrio doble termoacústico de alto rendimiento, maximizando la eficiencia energética del edificio." }
+    },
+    {
+      imgId: 8,
+      category: "storefront",
+      en: { title: "Metropolis Shopping Mall", desc: "High-resistance structural glass facade and automated aluminum entryways engineered for heavy pedestrian traffic." },
+      es: { title: "Centro Comercial Metrópolis", desc: "Fachada de vidrio estructural de alta resistencia y accesos automáticos de aluminio diseñados para un alto tráfico de personas." }
+    },
+    {
+      imgId: 9,
+      category: "glass",
+      en: { title: "Nexus Glass Pavilion", desc: "Clean, minimalist structural glazing supported by tempered laminated glass fins and stainless steel spider fittings." },
+      es: { title: "Pabellón de Cristal Nexus", desc: "Estructura limpia y minimalista soportada por costillas de vidrio laminado templado y herrajes tipo araña de acero inoxidable." }
+    },
+    {
+      imgId: 10,
+      category: "panels",
+      en: { title: "Apex Tech Campus", desc: "Modern exterior cladding utilizing composite aluminum panels (ACM) combined with state-of-the-art ventilated facades." },
+      es: { title: "Campus Tecnológico Apex", desc: "Revestimiento exterior moderno utilizando paneles de aluminio compuesto (ACM) combinados con fachadas ventiladas de última generación." }
+    },
+    {
+      imgId: 11,
+      category: "custom",
+      en: { title: "Central Transport Terminal", desc: "Large-span geometric skylight dome featuring tempered safety glass, engineered for seismic loads and high wind resistance." },
+      es: { title: "Terminal Central de Transporte", desc: "Cúpula y claraboya de gran dimensión con vidrios de seguridad templados, diseñada para soportar cargas sísmicas y fuertes vientos." }
+    },
+    {
+      imgId: 12,
+      category: "glass",
+      en: { title: "Vista Hermosa Balustrades", desc: "Heavy-duty glass railings using laminated safety glass and minimalist stainless steel hardware." },
+      es: { title: "Barandillas Vista Hermosa", desc: "Barandas de vidrio de alta resistencia utilizando vidrio laminado de seguridad y herrajes minimalistas de acero." }
+    },
+    {
+      imgId: 13,
+      category: "glass",
+      en: { title: "Tech Plaza Office Fit-Out", desc: "Acoustic interior glass partitions and modular doors for modern commercial office spaces." },
+      es: { title: "Acondicionamiento Plaza Tech", desc: "Particiones de vidrio acústico interior y puertas modulares para oficinas comerciales modernas." }
+    },
+    {
+      imgId: 14,
+      category: "custom",
+      en: { title: "Metro Station Canopies", desc: "Architectural steel and glass canopies engineered to provide shelter and natural light at transit entrance points." },
+      es: { title: "Marquesinas de la Estación de Metro", desc: "Marquesinas arquitectónicas de acero y vidrio diseñadas para proveer refugio e iluminación natural en accesos de tránsito." }
+    },
+    {
+      imgId: 15,
+      category: "curtain",
+      en: { title: "Arts Theater Acoustic Wall", desc: "High-end soundproof glass curtain wall designed to block external urban noise while maintaining panoramic views." },
+      es: { title: "Muro Acústico del Teatro de Artes", desc: "Muro cortina insonorizado de alta gama diseñado para bloquear el ruido urbano externo manteniendo vistas panorámicas." }
+    },
+    {
+      imgId: 16,
+      category: "storefront",
+      en: { title: "Summit Center Pivot Doors", desc: "Large-format architectural aluminum pivot doors integrated with custom glass side panels." },
+      es: { title: "Puertas Pivotantes de Summit Center", desc: "Puertas pivotantes de aluminio arquitectónico de gran formato integradas con paneles laterales de vidrio a medida." }
+    },
+    {
+      imgId: 17,
+      category: "custom",
+      en: { title: "Health Hospital Glazing", desc: "Specialized antimicrobial-coated glass systems and security storefronts for clinical environments." },
+      es: { title: "Ventanería de Hospital de Salud", desc: "Sistemas de vidrio especializados con revestimiento antimicrobiano y accesos de seguridad para ambientes clínicos." }
+    },
+    {
+      imgId: 18,
+      category: "glass",
+      en: { title: "Nexus HQ Acoustic Partitions", desc: "Frameless double-glazed partitions offering superior sound isolation and glass-to-glass joints." },
+      es: { title: "Particiones Acústicas Nexus HQ", desc: "Particiones de doble vidrio sin marco que ofrecen aislamiento acústico superior y juntas de vidrio a vidrio." }
+    },
+    {
+      imgId: 19,
+      category: "curtain",
+      en: { title: "Aerospace Research Center", desc: "High-performance pressure-equalized curtain wall system designed for extreme thermal shifts." },
+      es: { title: "Centro de Investigación Aeroespacial", desc: "Sistema de muro cortina igualado por presión de alto rendimiento diseñado para cambios térmicos extremos." }
+    },
+    {
+      imgId: 20,
+      category: "storefront",
+      en: { title: "Vanguard Retail Storefront", desc: "Ultra-clear low-iron glass storefront showcasing commercial merchandise with maximum visibility." },
+      es: { title: "Fachada Comercial Vanguard", desc: "Frente comercial de vidrio ultra claro con bajo contenido de hierro que exhibe mercancía con máxima visibilidad." }
+    },
+    {
+      imgId: 21,
+      category: "panels",
+      en: { title: "Titanium Business Park", desc: "Architectural metallic facade clad in premium ACM panels with an integrated linear layout." },
+      es: { title: "Parque Empresarial Titanio", desc: "Fachada metálica arquitectónica revestida con paneles ACM de primera calidad con diseño lineal integrado." }
+    },
+    {
+      imgId: 22,
+      category: "custom",
+      en: { title: "Pacific Museum Skylights", desc: "Custom-engineered overhead glazing designed to filter UV light and protect historic exhibits." },
+      es: { title: "Tragaluces del Museo del Pacífico", desc: "Acristalamiento superior diseñado a medida para filtrar la luz UV y proteger exhibiciones históricas." }
+    },
+    {
+      imgId: 23,
+      category: "glass",
+      en: { title: "Meridian Residential Balconies", desc: "Frameless glass balustrades with structural glass railings offering unobstructed coastal views." },
+      es: { title: "Balcones Residenciales Meridian", desc: "Barandas de vidrio sin marco con pasamanos estructurales que ofrecen vistas costeras despejadas." }
+    },
+    {
+      imgId: 24,
+      category: "curtain",
+      en: { title: "Horizon Finance Center", desc: "Stately unitized glass curtain wall reflecting corporate prestige and modern architectural design." },
+      es: { title: "Centro Financiero Horizonte", desc: "Muro cortina unitizado de vidrio reflejante que proyecta prestigio corporativo y diseño moderno." }
+    },
+    {
+      imgId: 25,
+      category: "storefront",
+      en: { title: "Grand Plaza Hotel Entrance", desc: "Heavy-duty automatic sliding glass entryways with custom bronze-anodized aluminum frame profiles." },
+      es: { title: "Entrada del Hotel Grand Plaza", desc: "Accesos automáticos de vidrio deslizante de alta resistencia con perfiles de aluminio anodizado bronce." }
+    },
+    {
+      imgId: 26,
+      category: "panels",
+      en: { title: "Innovation Lab Cladding", desc: "Insulated metal panel system offering outstanding thermal insulation and a sleek exterior look." },
+      es: { title: "Revestimiento del Lab de Innovación", desc: "Sistema de paneles metálicos aislantes que ofrece un excelente aislamiento térmico y estética exterior elegante." }
+    },
+    {
+      imgId: 27,
+      category: "custom",
+      en: { title: "Greenhouse Botanical Dome", desc: "Architectural glass dome structure using specialized high-transmittance curved laminated safety glass." },
+      es: { title: "Domo Botánico del Invernadero", desc: "Estructura de domo de vidrio arquitectónico utilizando vidrio laminado de seguridad curvo de alta transmitancia." }
+    },
+    {
+      imgId: 28,
+      category: "curtain",
+      en: { title: "Starlight Observation Tower", desc: "Circular structural curtain wall utilizing faceted double glass panes for a full panoramic view." },
+      es: { title: "Torre de Observación Starlight", desc: "Muro cortina estructural circular que utiliza paneles de doble vidrio facetados para una vista panorámica completa." }
+    },
+    {
+      imgId: 29,
+      category: "storefront",
+      en: { title: "Boutique District Entrances", desc: "Elegant frameless glass entryways featuring custom heavy-duty patch fittings and locking hardware." },
+      es: { title: "Accesos del Distrito de Boutiques", desc: "Entradas elegantes de vidrio templado sin marcos con accesorios de parche de alta resistencia a medida." }
+    },
+    {
+      imgId: 30,
+      category: "panels",
+      en: { title: "Matrix Data Center Facade", desc: "Perforated architectural metal screens paired with insulated composite panels for thermal efficiency." },
+      es: { title: "Fachada del Centro de Datos Matrix", desc: "Pantallas metálicas arquitectónicas perforadas combinadas con paneles compuestos aislantes para eficiencia térmica." }
+    },
+    {
+      imgId: 31,
+      category: "glass",
+      en: { title: "Infinity Pool Windbreaks", desc: "Thick structural glass windbreak panels designed to withstand high winds on luxury rooftop terraces." },
+      es: { title: "Cortavientos de Piscina Infinity", desc: "Paneles cortavientos de vidrio estructural grueso diseñados para soportar fuertes vientos en terrazas de lujo." }
+    },
+    {
+      imgId: 32,
+      category: "custom",
+      en: { title: "Atrium Cable-Net Glass Wall", desc: "High-tension structural cable-net glass wall providing maximum transparency for a grand lobby." },
+      es: { title: "Muro de Vidrio Soportado por Cables", desc: "Muro de vidrio estructural soportado por una red de cables de alta tensión, brindando máxima transparencia." }
+    },
+    {
+      imgId: 33,
+      category: "curtain",
+      en: { title: "Aero City Office Hub", desc: "Thermally broken unitized curtain wall utilizing reflective blue double-glazed architectural glass." },
+      es: { title: "Centro de Oficinas Aero City", desc: "Muro cortina unitizado con rotura de puente térmico y vidrio azul reflectante de alto rendimiento." }
+    },
+    {
+      imgId: 34,
+      category: "storefront",
+      en: { title: "Metropolitan Theater Entry", desc: "Grand multi-door aluminum storefront entrance designed for safe, high-volume public egress." },
+      es: { title: "Acceso del Teatro Metropolitano", desc: "Gran frente comercial de aluminio con múltiples puertas diseñado para una evacuación pública segura de alto volumen." }
+    },
+    {
+      imgId: 35,
+      category: "panels",
+      en: { title: "Transit Terminal Metal Cladding", desc: "Sturdy structural metal panels protecting the exterior shell from high-traffic urban wear." },
+      es: { title: "Revestimiento Metálico de Terminal", desc: "Paneles metálicos estructurales robustos que protegen el exterior del desgaste urbano de alto tráfico." }
+    },
+    {
+      imgId: 36,
+      category: "glass",
+      en: { title: "Penthouse Skylight Loft", desc: "High-insulation flat glass skylights with integrated remote-controlled dynamic solar shading." },
+      es: { title: "Tragaluz del Loft Penthouse", desc: "Tragaluces planos de vidrio de alto aislamiento con persianas solares dinámicas controladas a distancia." }
+    },
+    {
+      imgId: 37,
+      category: "custom",
+      en: { title: "Zenith Canopy System", desc: "Suspended glass canopy featuring point-supported safety glass and stainless steel tie rods." },
+      es: { title: "Sistema de Marquesina Zenith", desc: "Marquesina de vidrio suspendida con soporte puntual de vidrio de seguridad y tirantes de acero inoxidable." }
+    },
+    {
+      imgId: 38,
+      category: "curtain",
+      en: { title: "Cybernetics Corporate Park", desc: "State-of-the-art active ventilated curtain wall with integrated architectural lighting channels." },
+      es: { title: "Parque Corporativo Cybernetics", desc: "Muro cortina ventilado activo de última generación con canales de iluminación arquitectónica integrados." }
+    },
+    {
+      imgId: 39,
+      category: "storefront",
+      en: { title: "City Hall Main Entrances", desc: "Monumental architectural bronze-clad storefront entries with custom heavy-duty pivots." },
+      es: { title: "Entradas Principales del Palacio Municipal", desc: "Accesos comerciales monumentales revestidos de bronce con pivotes de alta resistencia a medida." }
+    },
+    {
+      imgId: 40,
+      category: "panels",
+      en: { title: "Apex Distribution Center", desc: "Insulated metal panel walls engineered for optimal thermal regulation and rapid site installation." },
+      es: { title: "Centro de Distribución Apex", desc: "Paredes de paneles metálicos aislantes diseñadas para una regulación térmica óptima y rápida instalación." }
+    },
+    {
+      imgId: 41,
+      category: "glass",
+      en: { title: "Lakeside Sunroom Glass", desc: "High-transmittance insulated glass walls for residential sunrooms, maximizing solar heat gain." },
+      es: { title: "Vidrio de Sala Solar junto al Lago", desc: "Paredes de vidrio aislante de alta transmitancia para salas solares residenciales, maximizando la ganancia térmica." }
+    },
+    {
+      imgId: 42,
+      category: "custom",
+      en: { title: "Museum Floating Glass Bridge", desc: "Structural glass flooring panels engineered with triple-laminated slip-resistant safety glass." },
+      es: { title: "Puente Flotante de Vidrio del Museo", desc: "Paneles de piso de vidrio estructural diseñados con triple laminación y tratamiento antideslizante de seguridad." }
+    },
+    {
+      imgId: 43,
+      category: "curtain",
+      en: { title: "Genesis Science Center", desc: "Bespoke faceted curtain wall facade matching complex angular building shapes and structural loads." },
+      es: { title: "Centro de Ciencias Génesis", desc: "Fachada de muro cortina facetada a medida que se adapta a formas angulares complejas y cargas estructurales." }
+    },
+    {
+      imgId: 45,
+      category: "storefront",
+      en: { title: "Luxury Brand Retail Entry", desc: "High-security storefront using burglar-resistant laminated safety glass and stainless steel frames." },
+      es: { title: "Entrada Comercial de Marca de Lujo", desc: "Frente comercial de alta seguridad utilizando vidrio laminado antirrobo y perfiles de acero inoxidable." }
+    },
+    {
+      imgId: 46,
+      category: "panels",
+      en: { title: "Omni Industrial Park Facade", desc: "Heavy-gauge textured metal panels providing a durable finish against harsh environments." },
+      es: { title: "Fachada del Parque Industrial Omni", desc: "Paneles metálicos texturizados de calibre grueso que brindan un acabado duradero contra ambientes hostiles." }
+    },
+    {
+      imgId: 47,
+      category: "glass",
+      en: { title: "Vista Panorama Glass Deck", desc: "Structural glass railing system utilizing bottom-channel shoe mounts for seamless views." },
+      es: { title: "Terraza de Vidrio Vista Panorama", desc: "Sistema de baranda de vidrio estructural utilizando montaje de perfil base inferior para vistas ininterrumpidas." }
+    },
+    {
+      imgId: 48,
+      category: "custom",
+      en: { title: "Eco-Atrium Biosphere Glazing", desc: "Complex architectural steel-and-glass dome envelope containing microclimate environmental controls." },
+      es: { title: "Acristalamiento de la Biosfera Eco-Atrio", desc: "Envolvente complejo de acero y vidrio para domo que alberga controles ambientales de microclima." }
+    },
+    {
+      imgId: 49,
+      category: "curtain",
+      en: { title: "Summit Office Skyscraper", desc: "Thermally isolated high-wind curtain wall system with integrated shading elements." },
+      es: { title: "Rascacielos de Oficinas Summit", desc: "Sistema de muro cortina con aislamiento térmico y resistencia a altos vientos con elementos de sombreado integrados." }
+    },
+    {
+      imgId: 50,
+      category: "storefront",
+      en: { title: "Boulevard Commerce Center", desc: "Thermally-broken commercial storefront framing with insulated double glass panels." },
+      es: { title: "Centro Comercial Boulevard", desc: "Perfilería comercial con rotura de puente térmico y paneles de doble vidrio aislante." }
+    },
+    {
+      imgId: 51,
+      category: "panels",
+      en: { title: "Modernist Tech Annex", desc: "Contrast-rich facade featuring composite ACM panels and dark anodized aluminum profiles." },
+      es: { title: "Anexo Tecnológico Modernista", desc: "Fachada de alto contraste con paneles ACM compuestos y perfiles de aluminio anodizado oscuro." }
+    },
+    {
+      imgId: 52,
+      category: "glass",
+      en: { title: "Executive Boardroom Partitions", desc: "Smart glass interior partitions that switch from clear to opaque for private meetings." },
+      es: { title: "Particiones de Sala de Juntas Ejecutiva", desc: "Particiones interiores de vidrio inteligente que cambian de transparente a opaco para reuniones privadas." }
+    },
+    {
+      imgId: 53,
+      category: "custom",
+      en: { title: "Plaza Grand Entrance Canopy", desc: "Overhead structural canopy made with tempered safety glass and suspended steel rods." },
+      es: { title: "Marquesina de Entrada Plaza Grand", desc: "Marquesina estructural superior fabricada con vidrio templado de seguridad y tirantes de acero suspendidos." }
+    },
+    {
+      imgId: 54,
+      category: "curtain",
+      en: { title: "Harbor Corporate Center", desc: "Unitized high-reflectivity glass curtain wall facade capturing beautiful coastal light reflections." },
+      es: { title: "Centro Corporativo Harbor", desc: "Muro cortina unitizado de vidrio de alta reflectividad que captura hermosos reflejos de luz costera." }
+    },
+    {
+      imgId: 55,
+      category: "storefront",
+      en: { title: "Urban Market Entry", desc: "Heavy-duty commercial glass sliding entrances and storefront partitions for public markets." },
+      es: { title: "Acceso de Mercado Urbano", desc: "Entradas deslizantes comerciales y particiones de tienda de vidrio de alta resistencia para mercados públicos." }
+    }
+  ];
+
+  const totalSlides = 12;
   let activeIndex = 0;
   let autoplayTimer = null;
 
   function getProjectData(index, lang) {
-    const projectsEn = [
-      { title: "Skyline Corporate Tower", desc: "Installation of a high-performance double-glazed thermo-acoustic curtain wall, maximizing the building's energy efficiency." },
-      { title: "Metropolis Shopping Mall", desc: "High-resistance structural glass facade and automated aluminum entryways engineered for heavy pedestrian traffic." },
-      { title: "Nexus Glass Pavilion", desc: "Clean, minimalist structural glazing supported by tempered laminated glass fins and stainless steel spider fittings." },
-      { title: "Apex Tech Campus", desc: "Modern exterior cladding utilizing composite aluminum panels (ACM) combined with state-of-the-art ventilated facades." },
-      { title: "Central Transport Terminal", desc: "Large-span geometric skylight dome featuring tempered safety glass, engineered for seismic loads and high wind resistance." }
-    ];
-
-    const projectsEs = [
-      { title: "Torre Corporativa Skyline", desc: "Instalación de muro cortina con vidrio doble termoacústico de alto rendimiento, maximizando la eficiencia energética del edificio." },
-      { title: "Centro Comercial Metrópolis", desc: "Fachada de vidrio estructural de alta resistencia y accesos automáticos de aluminio diseñados para un alto tráfico de personas." },
-      { title: "Pabellón de Cristal Nexus", desc: "Estructura limpia y minimalista soportada por costillas de vidrio laminado templado y herrajes tipo araña de acero inoxidable." },
-      { title: "Campus Tecnológico Apex", desc: "Revestimiento exterior moderno utilizando paneles de aluminio compuesto (ACM) combinados con fachadas ventiladas de última generación." },
-      { title: "Terminal Central de Transporte", desc: "Cúpula y claraboya de gran dimensión con vidrios de seguridad templados, diseñada para soportar cargas sísmicas y fuertes vientos." }
-    ];
-
-    const idx = (index - 1) % 5;
-    const data = lang === 'es' ? projectsEs[idx] : projectsEn[idx];
+    const project = allProjects[(index - 1) % allProjects.length];
+    const data = lang === 'es' ? project.es : project.en;
     return {
       title: data.title,
-      desc: data.desc
+      desc: data.desc,
+      imgId: project.imgId,
+      category: project.category
     };
   }
 
@@ -393,7 +675,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="portfolio-card card-outer ${i === 1 ? 'active' : ''}" data-index="${i - 1}">
           <div class="card-inner p-4 flex-col">
             <div class="portfolio-blueprint" id="bp-${i}">
-              <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${i + 6}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${i}.jpg';">
+              <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${(i - 1) % 5 + 1}.jpg';">
             </div>
             <div class="portfolio-card-info mt-6 p-4">
               <h3 class="portfolio-card-title">${data.title}</h3>
@@ -418,7 +700,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (featuredProjectIds.length === 0) {
       const ids = new Set();
       while (ids.size < 3) {
-        const randomId = Math.floor(Math.random() * 5) + 1;
+        const randomId = Math.floor(Math.random() * 12) + 1;
         ids.add(randomId);
       }
       featuredProjectIds = Array.from(ids);
@@ -440,7 +722,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="card-inner p-6 flex-col justify-between">
             <div class="flex-col">
               <div class="featured-image-wrapper">
-                <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${id + 6}.jpeg" alt="${data.title}" class="featured-image" onerror="this.onerror=null; this.src='assets/project${id}.jpg';">
+                <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="featured-image" onerror="this.onerror=null; this.src='assets/project${(id - 1) % 5 + 1}.jpg';">
               </div>
               <div class="featured-card-info">
                 <h3 class="featured-card-title">${data.title}</h3>
@@ -590,12 +872,12 @@ document.addEventListener('DOMContentLoaded', () => {
           title = data.title;
           desc = data.desc;
           imageElement = document.createElement('img');
-          imageElement.src = `https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${index + 1 + 6}.jpeg`;
+          imageElement.src = `https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg`;
           imageElement.alt = title;
           imageElement.className = 'portfolio-image';
           imageElement.onerror = function() {
             this.onerror = null;
-            this.src = `assets/project${index + 1}.jpg`;
+            this.src = `assets/project${(index % 5) + 1}.jpg`;
           };
         }
         
@@ -1430,5 +1712,74 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+
+  window.renderGallery = function(lang, filter = 'all') {
+    const galleryGridEl = document.getElementById('gallery-grid');
+    if (!galleryGridEl) return;
+
+    let html = '';
+    allProjects.forEach((project, idx) => {
+      if (filter !== 'all' && project.category !== filter) return;
+      
+      const data = lang === 'es' ? project.es : project.en;
+      html += `
+        <div class="featured-card card-outer gallery-card" data-index="${idx}" data-category="${project.category}" style="opacity: 0; transform: translateY(20px);">
+          <div class="card-inner p-6 flex-col justify-between">
+            <div class="flex-col">
+              <div class="featured-image-wrapper">
+                <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${project.imgId}.jpeg" alt="${data.title}" class="featured-image" onerror="this.onerror=null; this.src='assets/project${(idx % 5) + 1}.jpg';">
+              </div>
+              <div class="featured-card-info">
+                <h3 class="featured-card-title">${data.title}</h3>
+                <p class="featured-card-desc">${data.desc}</p>
+              </div>
+            </div>
+            <button class="btn-text-only open-lightbox mt-6" data-index="${idx}">
+              <span>${lang === 'es' ? 'Ver Detalles' : 'View Details'}</span> <i class="ph-light ph-eye"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    });
+
+    galleryGridEl.innerHTML = html;
+    bindLightboxTriggers();
+
+    const cards = galleryGridEl.querySelectorAll('.gallery-card');
+    if (typeof gsap !== 'undefined' && cards.length > 0) {
+      gsap.to(cards, {
+        opacity: 1,
+        y: 0,
+        duration: 0.4,
+        stagger: 0.05,
+        ease: "power2.out",
+        overwrite: "auto"
+      });
+    } else {
+      cards.forEach(card => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      });
+    }
+  };
+
+  const galleryGridEl = document.getElementById('gallery-grid');
+  if (galleryGridEl) {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        const filter = btn.dataset.filter;
+        window.renderGallery(currentLanguage, filter);
+      });
+    });
+
+    window.renderGallery(currentLanguage, 'all');
+  }
 
 });

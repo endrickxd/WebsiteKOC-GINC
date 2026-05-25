@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Gallery | KOC&G INC</title>
+  <meta name="description" content="Explore our complete architectural glass and aluminum installation gallery, including commercial curtain walls, storefronts, and specialized glass systems.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  
+  <style>
+    .gallery-container-section {
+      min-height: 100dvh;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mesh-glow mesh-glow-1"></div>
+  <div class="mesh-glow mesh-glow-2"></div>
+  <div class="mesh-glow mesh-glow-3"></div>
+
+  <nav class="nav-outer">
+    <div class="nav-inner">
+      <a href="/index.html" class="logo">
+        <img src="/assets/logo.svg" alt="KOC&G Logo" style="width: 28px; height: 28px;">
+        <span class="logo-text">KOC&G <span class="accent-text">INC</span></span>
+      </a>
+      <button class="nav-hamburger" id="nav-toggle" aria-label="Toggle Navigation">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="/index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+          <li><a href="/index.html#about" class="nav-link" data-i18n="nav.about">About Us</a></li>
+          <li><a href="/index.html#services" class="nav-link" data-i18n="nav.services">Services</a></li>
+          <li><a href="/index.html#portfolio" class="nav-link active" data-i18n="nav.portfolio">Portfolio</a></li>
+          <li><a href="/index.html#team" class="nav-link" data-i18n="nav.team">Our Team</a></li>
+          <li><a href="/index.html#reviews" class="nav-link" data-i18n="nav.reviews">Reviews</a></li>
+          <li><a href="/index.html#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+        <button class="lang-toggle-btn" id="lang-toggle">
+          <i class="ph-light ph-translate"></i>
+          <span id="lang-text" data-i18n="nav.lang">ES</span>
+        </button>
+
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="ph-light ph-moon" id="theme-icon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="gallery-container-section container">
+    <div class="section-header">
+      <a href="/index.html#portfolio" class="btn-text-only mb-6" style="font-size: 0.8rem;">
+        <i class="ph-light ph-arrow-left"></i> <span data-i18n="portfolio.back_portfolio">Back to Portfolio</span>
+      </a>
+      <span class="eyebrow" data-i18n="portfolio.tag">Our Work</span>
+      <h1 class="section-title" data-i18n="gallery.title">Architectural Work Gallery</h1>
+      <p class="section-subtitle" data-i18n="gallery.subtitle">A curated showcase of our commercial and structural installations.</p>
+    </div>
+
+    <div class="filter-bar mt-10" role="tablist" aria-label="Filter Projects">
+      <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" data-i18n="gallery.all">All Works</button>
+      <button class="filter-btn" data-filter="curtain" role="tab" aria-selected="false" data-i18n="gallery.curtain">Curtain Walls</button>
+      <button class="filter-btn" data-filter="storefront" role="tab" aria-selected="false" data-i18n="gallery.storefront">Storefronts</button>
+      <button class="filter-btn" data-filter="glass" role="tab" aria-selected="false" data-i18n="gallery.glass">Glass Systems</button>
+      <button class="filter-btn" data-filter="panels" role="tab" aria-selected="false" data-i18n="gallery.panels">Metal Panels</button>
+      <button class="filter-btn" data-filter="custom" role="tab" aria-selected="false" data-i18n="gallery.custom">Specialized</button>
+    </div>
+
+    <div class="gallery-grid mt-12" id="gallery-grid"></div>
+  </section>
+
+  <div class="lightbox" id="portfolio-lightbox" role="dialog" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">
+      <i class="ph-light ph-x"></i>
+    </button>
+    <div class="lightbox-content card-outer">
+      <div class="card-inner p-6 flex-col">
+        <div class="lightbox-media" id="lightbox-media-container"></div>
+        <div class="lightbox-details mt-6">
+          <span class="eyebrow" id="lightbox-eyebrow">Project Spec</span>
+          <h3 class="lightbox-title mt-2" id="lightbox-title"></h3>
+          <p class="lightbox-desc mt-4" id="lightbox-desc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer py-16 mt-20">
+    <div class="container footer-content flex justify-between items-center">
+      <div class="footer-left flex-col">
+        <div class="logo">
+          <img src="/assets/logo.svg" alt="KOC&G Logo" style="width: 24px; height: 24px; margin-right: 8px; vertical-align: middle;">
+          <span class="logo-text">KOC&G <span class="accent-text">INC</span></span>
+        </div>
+        <p class="footer-copy mt-4">&copy; 2026 KOC&G INC. <span data-i18n="footer.rights">All rights reserved.</span></p>
+      </div>
+      <div class="footer-right text-right">
+        <div class="footer-tagline" data-i18n="footer.design">Designed like a high-end agency.</div>
+        <div class="social-links mt-4">
+          <a href="#" aria-label="LinkedIn"><i class="ph-light ph-linkedin-logo"></i></a>
+          <a href="#" aria-label="Instagram"><i class="ph-light ph-instagram-logo"></i></a>
+          <a href="#" aria-label="YouTube"><i class="ph-light ph-youtube-logo"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
