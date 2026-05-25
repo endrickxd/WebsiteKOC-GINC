@@ -354,51 +354,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightbox = document.getElementById('portfolio-lightbox');
   const lightboxClose = document.getElementById('lightbox-close');
   
-  const totalSlides = 80;
+  const totalSlides = 5;
   let activeIndex = 0;
   let autoplayTimer = null;
 
-  
   function getProjectData(index, lang) {
     const projectsEn = [
-      { title: "Unitized Curtain Wall System - Skyline Tower", desc: "Installation of double-glazed tempered glass panels with thermal break for solar control." },
-      { title: "High-Traffic Retail Storefront - Metropolis Center", desc: "Structural glazing system with heavy-duty automated aluminum doors for massive crowds." },
-      { title: "Structural Glass Fin Facade - Corporate Pavilion", desc: "Frameless structural glazing utilizing heavy laminated glass fins as primary supports." },
-      { title: "ACM Panel Cladding - Apex Campus", desc: "Modern rainscreen facade utilizing composite aluminum panels in brushed metallic finish." },
-      { title: "Large-Span Geometric Skylight - Central Terminal", desc: "Steel and laminated safety glass overhead structure with acoustic and thermal controls." },
-      { title: "Frameless Glass Balustrades - Vista Hermosa", desc: "Glass railings over embedded shoe channels for unobstructed panoramic views." },
-      { title: "High-Performance Low-E Glazing - Plaza Tech", desc: "Replacement of low-emissivity glass to minimize heat gain and lower energy consumption." },
-      { title: "Suspended Glass Canopies - Metro Station", desc: "Overhead safety glass canopy system suspended by stainless steel tension rods." },
-      { title: "Triple-Glazed Acoustic Wall - Arts Theater", desc: "Acoustic curtain wall with laminated panes and argon gas fill to isolate city noise." },
-      { title: "Oversized Glass Pivot Doors - Summit Center", desc: "Installation of 1/2-inch tempered glass pivot doors with heavy-duty floor closers." },
-      { title: "Hurricane Impact Windows - Salud Hospital", desc: "Heavy-gauge aluminum window frames with hurricane-resistant laminated impact glass." },
-      { title: "Interior Glass Partitions - Nexus HQ", desc: "Floor-to-ceiling acoustic glass partitions with minimal matte black aluminum profiles." }
+      { title: "Skyline Corporate Tower", desc: "Installation of a high-performance double-glazed thermo-acoustic curtain wall, maximizing the building's energy efficiency." },
+      { title: "Metropolis Shopping Mall", desc: "High-resistance structural glass facade and automated aluminum entryways engineered for heavy pedestrian traffic." },
+      { title: "Nexus Glass Pavilion", desc: "Clean, minimalist structural glazing supported by tempered laminated glass fins and stainless steel spider fittings." },
+      { title: "Apex Tech Campus", desc: "Modern exterior cladding utilizing composite aluminum panels (ACM) combined with state-of-the-art ventilated facades." },
+      { title: "Central Transport Terminal", desc: "Large-span geometric skylight dome featuring tempered safety glass, engineered for seismic loads and high wind resistance." }
     ];
 
     const projectsEs = [
-      { title: "Sistema de Muro Cortina Unitizado - Torre Skyline", desc: "Instalación de paneles de vidrio templado doble con rotura de puente térmico para control solar." },
-      { title: "Fachada Comercial de Alto Tráfico - Centro Metrópolis", desc: "Sistema de acristalamiento estructural con puertas automáticas de aluminio reforzado." },
-      { title: "Costillas de Vidrio Estructural - Pabellón Corporativo", desc: "Fachada limpia sin marcos metálicos visibles, usando costillas de vidrio laminado grueso." },
-      { title: "Revestimiento de Paneles ACM - Campus Apex", desc: "Fachada ventilada moderna con paneles de aluminio compuesto en acabado metálico cepillado." },
-      { title: "Claraboya Geométrica de Gran Luz - Terminal Central", desc: "Estructura de acero y vidrio de seguridad laminado con control acústico y térmico." },
-      { title: "Barandillas de Vidrio Templado - Residencia Vista Hermosa", desc: "Barandas de vidrio sin marco sobre perfil de aluminio empotrado para vistas panorámicas." },
-      { title: "Vidrio de Control Solar Low-E - Edificio Plaza", desc: "Reemplazo de cristales por unidades Low-E de alto rendimiento térmico para eficiencia energética." },
-      { title: "Marquesinas de Vidrio Suspendidas - Estación Metropolitana", desc: "Sistema de marquesinas de vidrio de seguridad suspendidas mediante tensores de acero." },
-      { title: "Muro Cortina Acústico de Alto Rendimiento - Teatro de Artes", desc: "Triple vidrio laminado con cámaras de gas argón para aislar el ruido exterior." },
-      { title: "Puertas Pivotantes de Gran Formato - Centro Summit", desc: "Puertas pivotantes de vidrio templado de 12 mm con herrajes de acero inoxidable satinado." },
-      { title: "Ventanería de Impacto y Seguridad - Hospital Salud", desc: "Sistemas de ventanas de aluminio reforzado con vidrios resistentes a huracanes." },
-      { title: "Divisorias de Vidrio Interiores - Sede Nexus", desc: "Particiones de vidrio acústico de piso a techo con perfiles de aluminio negro mate." }
+      { title: "Torre Corporativa Skyline", desc: "Instalación de muro cortina con vidrio doble termoacústico de alto rendimiento, maximizando la eficiencia energética del edificio." },
+      { title: "Centro Comercial Metrópolis", desc: "Fachada de vidrio estructural de alta resistencia y accesos automáticos de aluminio diseñados para un alto tráfico de personas." },
+      { title: "Pabellón de Cristal Nexus", desc: "Estructura limpia y minimalista soportada por costillas de vidrio laminado templado y herrajes tipo araña de acero inoxidable." },
+      { title: "Campus Tecnológico Apex", desc: "Revestimiento exterior moderno utilizando paneles de aluminio compuesto (ACM) combinados con fachadas ventiladas de última generación." },
+      { title: "Terminal Central de Transporte", desc: "Cúpula y claraboya de gran dimensión con vidrios de seguridad templados, diseñada para soportar cargas sísmicas y fuertes vientos." }
     ];
 
-    const idx = (index - 1) % 12;
+    const idx = (index - 1) % 5;
     const data = lang === 'es' ? projectsEs[idx] : projectsEn[idx];
     return {
-      title: `${data.title} #${index}`,
-      desc: `${data.desc} (Proyecto #${index})`
+      title: data.title,
+      desc: data.desc
     };
   }
 
-  
   window.renderDynamicCarousel = function(lang) {
     if (!carousel) return;
     
@@ -409,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="portfolio-card card-outer ${i === 1 ? 'active' : ''}" data-index="${i - 1}">
           <div class="card-inner p-4 flex-col">
             <div class="portfolio-blueprint" id="bp-${i}">
-              <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${i}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project' + ((((parseInt(${i}) - 7) % 5 + 5) % 5) + 7) + '.jpeg';">
+              <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${i + 6}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${i}.jpg';">
             </div>
             <div class="portfolio-card-info mt-6 p-4">
               <h3 class="portfolio-card-title">${data.title}</h3>
@@ -428,14 +412,13 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCarousel();
   };
 
-  
   let featuredProjectIds = [];
   
   function getFeaturedProjectIds() {
     if (featuredProjectIds.length === 0) {
       const ids = new Set();
       while (ids.size < 3) {
-        const randomId = Math.floor(Math.random() * 80) + 1;
+        const randomId = Math.floor(Math.random() * 5) + 1;
         ids.add(randomId);
       }
       featuredProjectIds = Array.from(ids);
@@ -443,7 +426,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return featuredProjectIds;
   }
 
-  
   window.renderFeaturedProjects = function(lang) {
     const featuredGrid = document.getElementById('featured-grid');
     if (!featuredGrid) return;
@@ -458,7 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="card-inner p-6 flex-col justify-between">
             <div class="flex-col">
               <div class="featured-image-wrapper">
-                <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${id}.jpeg" alt="${data.title}" class="featured-image" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project' + ((((parseInt(${id}) - 7) % 5 + 5) % 5) + 7) + '.jpeg';">
+                <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${id + 6}.jpeg" alt="${data.title}" class="featured-image" onerror="this.onerror=null; this.src='assets/project${id}.jpg';">
               </div>
               <div class="featured-card-info">
                 <h3 class="featured-card-title">${data.title}</h3>
@@ -608,12 +590,12 @@ document.addEventListener('DOMContentLoaded', () => {
           title = data.title;
           desc = data.desc;
           imageElement = document.createElement('img');
-          imageElement.src = `https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${index + 1}.jpeg`;
+          imageElement.src = `https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${index + 1 + 6}.jpeg`;
           imageElement.alt = title;
           imageElement.className = 'portfolio-image';
           imageElement.onerror = function() {
             this.onerror = null;
-            this.src = `https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${(((index + 1 - 7) % 5 + 5) % 5) + 7}.jpeg`;
+            this.src = `assets/project${index + 1}.jpg`;
           };
         }
         
