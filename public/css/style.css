@@ -1633,7 +1633,7 @@ body.light-theme .footer {
     gap: 3rem;
   }
   
-  .hero-image-showcase {
+  .hero-logo-showcase {
     max-width: 450px;
     margin: 0 auto;
   }
@@ -1659,12 +1659,19 @@ body.light-theme .footer {
     transform: none;
     border: none;
     border-bottom: 1px solid var(--border-glass);
+    background: none;
+    padding: 0;
   }
   
   .nav-inner {
     border-radius: 0;
     background: rgba(5, 10, 17, 0.9);
     padding: 1rem 1.5rem;
+  }
+
+  body.light-theme .nav-inner {
+    background: rgba(240, 244, 249, 0.95);
+    box-shadow: none;
   }
 
   .nav-hamburger {
@@ -1688,6 +1695,7 @@ body.light-theme .footer {
     transform: translateY(-100%);
     transition: var(--transition-slow);
     z-index: -1;
+    overflow-y: auto;
   }
   
   body.light-theme .nav-menu {
@@ -1772,6 +1780,89 @@ body.light-theme .footer {
 
   .gallery-grid {
     grid-template-columns: 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-card {
+    flex: 0 0 280px;
+    max-width: 90vw;
+  }
+
+  .p-10 {
+    padding: 1.5rem !important;
+  }
+
+  .p-8 {
+    padding: 1.25rem !important;
+  }
+
+  .p-6 {
+    padding: 1rem !important;
+  }
+
+  .container {
+    padding: 0 1rem !important;
+  }
+
+  .form-container-section, .gallery-container-section {
+    padding: 6rem 1rem 3rem !important;
+  }
+
+  .contact-item-card .card-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem !important;
+    gap: 1rem;
+  }
+
+  .contact-item-card .icon-circle {
+    margin-right: 0 !important;
+    margin-bottom: 0.5rem;
+  }
+
+  .filter-bar {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0.5rem 1rem;
+    margin-left: -1rem;
+    margin-right: -1rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .whatsapp-btn-floating {
+    bottom: 1rem;
+    right: 1rem;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.5rem;
+  }
+
+  .lightbox-close {
+    top: 1rem;
+    right: 1rem;
+    font-size: 2rem;
+    background: rgba(3, 6, 10, 0.5);
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
   }
 }
 
