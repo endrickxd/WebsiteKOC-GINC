@@ -673,15 +673,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = getProjectData(i, lang);
       html += `
         <div class="portfolio-card card-outer ${i === 1 ? 'active' : ''}" data-index="${i - 1}">
-          <div class="card-inner p-4 flex-col">
-            <div class="portfolio-blueprint" id="bp-${i}">
+          <div class="card-inner p-4 flex-col justify-between">
+            <div class="portfolio-blueprint" id="bp-${i}" style="cursor: pointer;">
               <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${(i - 1) % 5 + 1}.jpg';">
             </div>
-            <div class="portfolio-card-info mt-6 p-4">
-              <h3 class="portfolio-card-title">${data.title}</h3>
-              <p class="portfolio-card-desc">${data.desc}</p>
-              <button class="btn-text-only open-lightbox mt-4" data-index="${i - 1}">
-                <span>${lang === 'es' ? 'Ver Detalles' : 'View Details'}</span> <i class="ph-light ph-eye"></i>
+            <div class="flex justify-center mt-4">
+              <button class="btn-secondary open-lightbox" data-index="${i - 1}">
+                <i class="ph-light ph-magnifying-glass-plus" style="font-size: 1.1rem; margin-right: 6px; vertical-align: middle;"></i>
+                <span style="vertical-align: middle;">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
               </button>
             </div>
           </div>
@@ -720,18 +719,15 @@ document.addEventListener('DOMContentLoaded', () => {
       html += `
         <div class="featured-card card-outer animate-on-scroll" data-index="${id - 1}">
           <div class="card-inner p-6 flex-col justify-between">
-            <div class="flex-col">
-              <div class="featured-image-wrapper">
-                <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="featured-image" onerror="this.onerror=null; this.src='assets/project${(id - 1) % 5 + 1}.jpg';">
-              </div>
-              <div class="featured-card-info">
-                <h3 class="featured-card-title">${data.title}</h3>
-                <p class="featured-card-desc">${data.desc}</p>
-              </div>
+            <div class="featured-image-wrapper" style="cursor: pointer;">
+              <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="featured-image" onerror="this.onerror=null; this.src='assets/project${(id - 1) % 5 + 1}.jpg';">
             </div>
-            <button class="btn-text-only open-lightbox mt-6" data-index="${id - 1}">
-              <span>${lang === 'es' ? 'Ver Detalles' : 'View Details'}</span> <i class="ph-light ph-eye"></i>
-            </button>
+            <div class="flex justify-center mt-6">
+              <button class="btn-secondary open-lightbox" data-index="${id - 1}">
+                <i class="ph-light ph-magnifying-glass-plus" style="font-size: 1.1rem; margin-right: 6px; vertical-align: middle;"></i>
+                <span style="vertical-align: middle;">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
+              </button>
+            </div>
           </div>
         </div>
       `;
@@ -839,59 +835,67 @@ document.addEventListener('DOMContentLoaded', () => {
   function bindLightboxTriggers() {
     const openBtns = document.querySelectorAll('.open-lightbox');
     openBtns.forEach(btn => {
-      
       const clone = btn.cloneNode(true);
       btn.parentNode.replaceChild(clone, btn);
     });
+
+    const imgWrappers = document.querySelectorAll('.portfolio-blueprint, .featured-image-wrapper');
+    imgWrappers.forEach(wrap => {
+      const clone = wrap.cloneNode(true);
+      wrap.parentNode.replaceChild(clone, wrap);
+    });
+
+    const triggerOpen = (btnOrWrap) => {
+      let index = parseInt(btnOrWrap.dataset.index);
+      if (isNaN(index)) {
+        const parent = btnOrWrap.closest('.card-outer');
+        const openBtn = parent ? parent.querySelector('.open-lightbox') : null;
+        index = openBtn ? parseInt(openBtn.dataset.index) : 0;
+      }
+      
+      const parentCard = btnOrWrap.closest('.card-outer');
+      let imageElement = null;
+      
+      if (parentCard) {
+        const imgEl = parentCard.querySelector('.portfolio-image') || parentCard.querySelector('.featured-image');
+        imageElement = imgEl ? imgEl.cloneNode(true) : null;
+      }
+      
+      if (!imageElement) {
+        const data = getProjectData(index + 1, currentLanguage);
+        imageElement = document.createElement('img');
+        imageElement.src = `https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg`;
+        imageElement.alt = data.title;
+        imageElement.className = 'portfolio-image';
+        imageElement.onerror = function() {
+          this.onerror = null;
+          this.src = `assets/project${(index % 5) + 1}.jpg`;
+        };
+      }
+      
+      const mediaContainer = document.getElementById('lightbox-media-container');
+      mediaContainer.innerHTML = '';
+      if (imageElement) {
+        mediaContainer.appendChild(imageElement);
+      }
+      
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden', 'false');
+    };
 
     const activeBtns = document.querySelectorAll('.open-lightbox');
     activeBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const index = parseInt(btn.dataset.index);
-        
-        
-        const parentCard = btn.closest('.card-outer');
-        let title = '';
-        let desc = '';
-        let imageElement = null;
-        
-        if (parentCard) {
-          const titleEl = parentCard.querySelector('.portfolio-card-title') || parentCard.querySelector('.featured-card-title');
-          const descEl = parentCard.querySelector('.portfolio-card-desc') || parentCard.querySelector('.featured-card-desc');
-          const imgEl = parentCard.querySelector('.portfolio-image') || parentCard.querySelector('.featured-image');
-          
-          title = titleEl ? titleEl.innerHTML : '';
-          desc = descEl ? descEl.innerHTML : '';
-          imageElement = imgEl ? imgEl.cloneNode(true) : null;
-        }
-        
-        
-        if (!title || !desc || !imageElement) {
-          const data = getProjectData(index + 1, currentLanguage);
-          title = data.title;
-          desc = data.desc;
-          imageElement = document.createElement('img');
-          imageElement.src = `https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg`;
-          imageElement.alt = title;
-          imageElement.className = 'portfolio-image';
-          imageElement.onerror = function() {
-            this.onerror = null;
-            this.src = `assets/project${(index % 5) + 1}.jpg`;
-          };
-        }
-        
-        document.getElementById('lightbox-title').innerHTML = title;
-        document.getElementById('lightbox-desc').innerHTML = desc;
-        
-        const mediaContainer = document.getElementById('lightbox-media-container');
-        mediaContainer.innerHTML = '';
-        if (imageElement) {
-          mediaContainer.appendChild(imageElement);
-        }
-        
-        lightbox.classList.add('active');
-        lightbox.setAttribute('aria-hidden', 'false');
+        triggerOpen(btn);
+      });
+    });
+
+    const activeWraps = document.querySelectorAll('.portfolio-blueprint, .featured-image-wrapper');
+    activeWraps.forEach(wrap => {
+      wrap.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerOpen(wrap);
       });
     });
   }
@@ -1725,18 +1729,15 @@ document.addEventListener('DOMContentLoaded', () => {
       html += `
         <div class="featured-card card-outer gallery-card" data-index="${idx}" data-category="${project.category}" style="opacity: 0; transform: translateY(20px);">
           <div class="card-inner p-6 flex-col justify-between">
-            <div class="flex-col">
-              <div class="featured-image-wrapper">
-                <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${project.imgId}.jpeg" alt="${data.title}" class="featured-image" onerror="this.onerror=null; this.src='assets/project${(idx % 5) + 1}.jpg';">
-              </div>
-              <div class="featured-card-info">
-                <h3 class="featured-card-title">${data.title}</h3>
-                <p class="featured-card-desc">${data.desc}</p>
-              </div>
+            <div class="featured-image-wrapper" style="cursor: pointer;">
+              <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${project.imgId}.jpeg" alt="${data.title}" class="featured-image" onerror="this.onerror=null; this.src='assets/project${(idx % 5) + 1}.jpg';">
             </div>
-            <button class="btn-text-only open-lightbox mt-6" data-index="${idx}">
-              <span>${lang === 'es' ? 'Ver Detalles' : 'View Details'}</span> <i class="ph-light ph-eye"></i>
-            </button>
+            <div class="flex justify-center mt-6">
+              <button class="btn-secondary open-lightbox" data-index="${idx}">
+                <i class="ph-light ph-magnifying-glass-plus" style="font-size: 1.1rem; margin-right: 6px; vertical-align: middle;"></i>
+                <span style="vertical-align: middle;">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
+              </button>
+            </div>
           </div>
         </div>
       `;
