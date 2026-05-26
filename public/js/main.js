@@ -119,9 +119,6 @@ document.addEventListener('DOMContentLoaded', () => {
       
       fetchReviews();
 
-      if (typeof window.renderFAQ === 'function') {
-        window.renderFAQ(lang);
-      }
 
       if (typeof initScrollAnimations === 'function') {
         initScrollAnimations();
@@ -1619,75 +1616,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(closeToast, 5000);
   };
 
-  window.renderFAQ = function(lang) {
-    const accordion = document.getElementById('faq-accordion');
-    if (!accordion) return;
-    let html = '';
-    for (let i = 1; i <= 5; i++) {
-      const q = getTranslationValue(translations, `faq.q${i}`);
-      const a = getTranslationValue(translations, `faq.a${i}`);
-      if (q && a) {
-        html += `
-          <div class="faq-item">
-            <button class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-${i}">
-              <span>${q}</span>
-              <span class="faq-icon-caret"><i class="ph-light ph-caret-down"></i></span>
-            </button>
-            <div id="faq-panel-${i}" class="faq-panel">
-              <div class="faq-panel-content">${a}</div>
-            </div>
-          </div>
-        `;
-      }
-    }
-    accordion.innerHTML = html;
-    const items = accordion.querySelectorAll('.faq-item');
-    items.forEach(item => {
-      const trigger = item.querySelector('.faq-trigger');
-      const panel = item.querySelector('.faq-panel');
-      trigger.addEventListener('click', () => {
-        const isActive = item.classList.contains('active');
-        items.forEach(otherItem => {
-          otherItem.classList.remove('active');
-          otherItem.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
-          otherItem.querySelector('.faq-panel').style.maxHeight = '0px';
-        });
-        if (!isActive) {
-          item.classList.add('active');
-          trigger.setAttribute('aria-expanded', 'true');
-          panel.style.maxHeight = panel.scrollHeight + 'px';
-        }
-      });
-    });
-  };
-
-  const faqBtn = document.getElementById('faq-btn-floating');
-  const faqDrawer = document.getElementById('faq-drawer');
-  const faqOverlay = document.getElementById('faq-drawer-overlay');
-  const faqClose = document.getElementById('faq-drawer-close');
-  let lastActiveElement = null;
-
-  if (faqBtn && faqDrawer && faqOverlay && faqClose) {
-    const openDrawer = () => {
-      lastActiveElement = document.activeElement;
-      faqDrawer.classList.add('active');
-      faqOverlay.classList.add('active');
-      faqDrawer.setAttribute('aria-hidden', 'false');
-      setTimeout(() => faqClose.focus(), 100);
-    };
-    const closeDrawer = () => {
-      faqDrawer.classList.remove('active');
-      faqOverlay.classList.remove('active');
-      faqDrawer.setAttribute('aria-hidden', 'true');
-      if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
-        lastActiveElement.focus();
-      }
-    };
-    faqBtn.addEventListener('click', openDrawer);
-    faqClose.addEventListener('click', closeDrawer);
-    faqOverlay.addEventListener('click', closeDrawer);
-  }
-
   document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
     link.addEventListener('click', () => {
       if (window.showToast) {
@@ -1700,9 +1628,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (faqDrawer && faqDrawer.classList.contains('active')) {
-        faqClose.click();
-      }
       const activeLightbox = document.getElementById('portfolio-lightbox');
       if (activeLightbox && activeLightbox.classList.contains('active')) {
         const lightboxCloseBtn = document.getElementById('lightbox-close');

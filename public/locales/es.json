@@ -150,19 +150,5 @@
   "footer": {
     "rights": "Todos los derechos reservados.",
     "design": "Diseñado como un desarrollo de agencia."
-  },
-  "faq": {
-    "title": "Preguntas Frecuentes",
-    "tooltip": "Preguntas Frecuentes",
-    "q1": "¿Qué áreas geográficas atienden?",
-    "a1": "KOC&G INC atiende proyectos de envolventes comerciales e industriales en todo Honduras, países vecinos de Centroamérica y obras especializadas en Estados Unidos y el Caribe. Póngase en contacto con nuestro equipo de operaciones para conocer la disponibilidad regional.",
-    "q2": "¿Proporcionan planos de taller de ingeniería?",
-    "a2": "Sí. Cada sistema personalizado de fachada y muro cortina incluye ingeniería certificada, cálculos estructurales, simulaciones térmicas y planos de taller detallados en CAD/BIM adaptados a los requisitos específicos de carga de viento de la ubicación del edificio.",
-    "q3": "¿Pueden actuar como subcontratistas en obras comerciales grandes?",
-    "a3": "Absolutamente. Operamos rutinariamente como subcontratista especializado en vidrio y aluminio para contratistas generales. Contamos con seguros de responsabilidad civil, cumplimos estrictamente con las normas de seguridad de OSHA y poseemos una fuerza laboral altamente capacitada.",
-    "q4": "¿Con qué materiales y fabricantes trabajan?",
-    "a4": "Obtenemos perfiles de acristalamiento estructural de alto rendimiento, unidades de vidrio aislante doble/triple, recubrimientos Low-E de control solar, paneles ACM y herrajes de puertas comerciales de fabricantes líderes globales como Kawneer, YKK AP, Oldcastle BuildingEnvelope y Vitro Glass.",
-    "q5": "¿Cómo solicito una cotización y envío los planos?",
-    "a5": "Navegue a nuestro portal de Solicitar Cotización, complete las especificaciones de su proyecto y envíe sus planos arquitectónicos o tablas de carpinterías. Nuestro departamento de estimaciones de ingeniería revisará los documentos y le enviará una oferta."
   }
 }
