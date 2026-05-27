@@ -1,6 +1,5 @@
 const { dbQuery } = require('../config/db');
 
-// Retrieve latest reviews from SQLite
 exports.getReviews = async (req, res) => {
   try {
     const reviews = await dbQuery.all('SELECT * FROM reviews ORDER BY date DESC LIMIT 15');
@@ -17,7 +16,6 @@ exports.getReviews = async (req, res) => {
   }
 };
 
-// Create and store a new review in SQLite
 exports.createReview = async (req, res) => {
   try {
     const { name, stars, comment } = req.body;
@@ -38,13 +36,11 @@ exports.createReview = async (req, res) => {
       });
     }
 
-    // Insert into database
     const result = await dbQuery.run(
       'INSERT INTO reviews (name, stars, comment) VALUES (?, ?, ?)',
       [name.trim(), rating, comment.trim()]
     );
 
-    // Fetch the newly created review row
     const newReview = await dbQuery.get('SELECT * FROM reviews WHERE id = ?', [result.id]);
 
     return res.status(201).json({

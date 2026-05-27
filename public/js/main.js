@@ -669,16 +669,14 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let i = 1; i <= totalSlides; i++) {
       const data = getProjectData(i, lang);
       html += `
-        <div class="portfolio-card card-outer ${i === 1 ? 'active' : ''}" data-index="${i - 1}">
-          <div class="card-inner p-4 flex-col justify-between">
-            <div class="portfolio-blueprint" id="bp-${i}" style="cursor: pointer;">
-              <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${(i - 1) % 5 + 1}.jpg';">
-            </div>
-            <div class="flex justify-center mt-4">
-              <button class="btn-secondary open-lightbox" data-index="${i - 1}">
-                <i class="ph-light ph-magnifying-glass-plus" style="font-size: 1.1rem; margin-right: 6px; vertical-align: middle;"></i>
-                <span style="vertical-align: middle;">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
-              </button>
+        <div class="portfolio-card ${i === 1 ? 'active' : ''}" data-index="${i - 1}">
+          <div class="portfolio-image-wrapper" data-index="${i - 1}" style="cursor: pointer;">
+            <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${(i - 1) % 5 + 1}.jpg';">
+            <div class="portfolio-hover-overlay">
+              <div class="zoom-icon-circle">
+                <i class="ph-light ph-magnifying-glass-plus"></i>
+              </div>
+              <span class="zoom-overlay-text">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
             </div>
           </div>
         </div>
@@ -714,16 +712,14 @@ document.addEventListener('DOMContentLoaded', () => {
     ids.forEach(id => {
       const data = getProjectData(id, lang);
       html += `
-        <div class="featured-card card-outer animate-on-scroll" data-index="${id - 1}">
-          <div class="card-inner p-6 flex-col justify-between">
-            <div class="featured-image-wrapper" style="cursor: pointer;">
-              <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="featured-image" onerror="this.onerror=null; this.src='assets/project${(id - 1) % 5 + 1}.jpg';">
-            </div>
-            <div class="flex justify-center mt-6">
-              <button class="btn-secondary open-lightbox" data-index="${id - 1}">
-                <i class="ph-light ph-magnifying-glass-plus" style="font-size: 1.1rem; margin-right: 6px; vertical-align: middle;"></i>
-                <span style="vertical-align: middle;">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
-              </button>
+        <div class="featured-card animate-on-scroll" data-index="${id - 1}">
+          <div class="portfolio-image-wrapper" data-index="${id - 1}" style="cursor: pointer;">
+            <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${(id - 1) % 5 + 1}.jpg';">
+            <div class="portfolio-hover-overlay">
+              <div class="zoom-icon-circle">
+                <i class="ph-light ph-magnifying-glass-plus"></i>
+              </div>
+              <span class="zoom-overlay-text">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
             </div>
           </div>
         </div>
@@ -830,33 +826,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function bindLightboxTriggers() {
-    const openBtns = document.querySelectorAll('.open-lightbox');
-    openBtns.forEach(btn => {
-      const clone = btn.cloneNode(true);
-      btn.parentNode.replaceChild(clone, btn);
-    });
-
-    const imgWrappers = document.querySelectorAll('.portfolio-blueprint, .featured-image-wrapper');
+    const imgWrappers = document.querySelectorAll('.portfolio-image-wrapper');
     imgWrappers.forEach(wrap => {
       const clone = wrap.cloneNode(true);
       wrap.parentNode.replaceChild(clone, wrap);
     });
 
-    const triggerOpen = (btnOrWrap) => {
-      let index = parseInt(btnOrWrap.dataset.index);
-      if (isNaN(index)) {
-        const parent = btnOrWrap.closest('.card-outer');
-        const openBtn = parent ? parent.querySelector('.open-lightbox') : null;
-        index = openBtn ? parseInt(openBtn.dataset.index) : 0;
-      }
-      
-      const parentCard = btnOrWrap.closest('.card-outer');
-      let imageElement = null;
-      
-      if (parentCard) {
-        const imgEl = parentCard.querySelector('.portfolio-image') || parentCard.querySelector('.featured-image');
-        imageElement = imgEl ? imgEl.cloneNode(true) : null;
-      }
+    const triggerOpen = (wrap) => {
+      const index = parseInt(wrap.dataset.index);
+      let imageElement = wrap.querySelector('img');
+      imageElement = imageElement ? imageElement.cloneNode(true) : null;
       
       if (!imageElement) {
         const data = getProjectData(index + 1, currentLanguage);
@@ -880,15 +859,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lightbox.setAttribute('aria-hidden', 'false');
     };
 
-    const activeBtns = document.querySelectorAll('.open-lightbox');
-    activeBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        triggerOpen(btn);
-      });
-    });
-
-    const activeWraps = document.querySelectorAll('.portfolio-blueprint, .featured-image-wrapper');
+    const activeWraps = document.querySelectorAll('.portfolio-image-wrapper');
     activeWraps.forEach(wrap => {
       wrap.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1652,16 +1623,14 @@ document.addEventListener('DOMContentLoaded', () => {
       
       const data = lang === 'es' ? project.es : project.en;
       html += `
-        <div class="featured-card card-outer gallery-card" data-index="${idx}" data-category="${project.category}" style="opacity: 0; transform: translateY(20px);">
-          <div class="card-inner p-6 flex-col justify-between">
-            <div class="featured-image-wrapper" style="cursor: pointer;">
-              <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${project.imgId}.jpeg" alt="${data.title}" class="featured-image" onerror="this.onerror=null; this.src='assets/project${(idx % 5) + 1}.jpg';">
-            </div>
-            <div class="flex justify-center mt-6">
-              <button class="btn-secondary open-lightbox" data-index="${idx}">
-                <i class="ph-light ph-magnifying-glass-plus" style="font-size: 1.1rem; margin-right: 6px; vertical-align: middle;"></i>
-                <span style="vertical-align: middle;">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
-              </button>
+        <div class="featured-card gallery-item-modern gallery-card" data-index="${idx}" data-category="${project.category}" style="opacity: 0; transform: translateY(20px);">
+          <div class="portfolio-image-wrapper" data-index="${idx}" style="cursor: pointer;">
+            <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${project.imgId}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${(idx % 5) + 1}.jpg';">
+            <div class="portfolio-hover-overlay">
+              <div class="zoom-icon-circle">
+                <i class="ph-light ph-magnifying-glass-plus"></i>
+              </div>
+              <span class="zoom-overlay-text">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
             </div>
           </div>
         </div>

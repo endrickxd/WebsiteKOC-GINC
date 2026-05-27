@@ -7,7 +7,6 @@ exports.submitJobApplication = async (req, res) => {
   try {
     const { name, email, phone, position, message } = req.body;
 
-    // Validate fields
     if (!name || !email || !position) {
       return res.status(400).json({
         success: false,
@@ -15,7 +14,6 @@ exports.submitJobApplication = async (req, res) => {
       });
     }
 
-    // Validate uploaded file
     if (!file) {
       return res.status(400).json({
         success: false,
@@ -101,7 +99,6 @@ exports.submitJobApplication = async (req, res) => {
       message: 'An error occurred while processing your application. Please try again.'
     });
   } finally {
-    // Safely cleanup the file from local uploads directory to conserve server disk space
     if (file && file.path && fs.existsSync(file.path)) {
       fs.unlink(file.path, (err) => {
         if (err) {
