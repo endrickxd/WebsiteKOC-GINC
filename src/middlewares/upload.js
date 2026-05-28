@@ -21,13 +21,24 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
-  const isPdfMime = file.mimetype === 'application/pdf';
-  const isPdfExt = path.extname(file.originalname).toLowerCase() === '.pdf';
-
-  if (isPdfMime && isPdfExt) {
-    return cb(null, true);
+  if (file.fieldname === 'resume') {
+    const isPdfMime = file.mimetype === 'application/pdf';
+    const isPdfExt = path.extname(file.originalname).toLowerCase() === '.pdf';
+    if (isPdfMime && isPdfExt) {
+      return cb(null, true);
+    }
+    cb(new Error('Only PDF files are allowed (.pdf)'), false);
+  } else if (file.fieldname === 'image') {
+    const isImgMime = file.mimetype.startsWith('image/');
+    const allowedExts = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+    const isImgExt = allowedExts.includes(path.extname(file.originalname).toLowerCase());
+    if (isImgMime && isImgExt) {
+      return cb(null, true);
+    }
+    cb(new Error('Only image files are allowed (.jpg, .jpeg, .png, .webp)'), false);
+  } else {
+    cb(null, true);
   }
-  cb(new Error('Only PDF files are allowed (.pdf)'), false);
 };
 
 const upload = multer({

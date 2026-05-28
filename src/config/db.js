@@ -12,7 +12,6 @@ const db = new sqlite3.Database(dbPath, (err) => {
   }
 });
 
-// Setup schema inside db.serialize to ensure ordering
 db.serialize(() => {
   db.run(`
     CREATE TABLE IF NOT EXISTS reviews (
@@ -20,6 +19,7 @@ db.serialize(() => {
       name TEXT NOT NULL,
       stars INTEGER CHECK(stars BETWEEN 1 AND 5),
       comment TEXT NOT NULL,
+      image TEXT,
       date DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `, (err) => {
@@ -27,6 +27,7 @@ db.serialize(() => {
       console.error('[-] Error creating reviews table:', err.message);
     } else {
       console.log('[+] Reviews table verified or created successfully.');
+      db.run("ALTER TABLE reviews ADD COLUMN image TEXT", () => {});
     }
   });
 });

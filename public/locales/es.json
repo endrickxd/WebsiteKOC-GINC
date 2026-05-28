@@ -96,7 +96,9 @@
     "label_comment": "Mensaje de Opinión",
     "submit": "Enviar Opinión",
     "success": "¡Opinión enviada exitosamente! Muchas gracias.",
-    "error": "Error al enviar la opinión. Por favor, inténtelo de nuevo."
+    "error": "Error al enviar la opinión. Por favor, inténtelo de nuevo.",
+    "label_photo": "Fotografía del Trabajo (Opcional)",
+    "upload_prompt": "Arrastre una foto aquí o busque"
   },
   "quote_form": {
     "tag": "Solicitar Precios",

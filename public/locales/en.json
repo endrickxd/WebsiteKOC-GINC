@@ -96,7 +96,9 @@
     "label_comment": "Review Message",
     "submit": "Submit Review",
     "success": "Review submitted successfully! Thank you.",
-    "error": "Failed to submit review. Please try again."
+    "error": "Failed to submit review. Please try again.",
+    "label_photo": "Project Photograph (Optional)",
+    "upload_prompt": "Drag photo here or browse"
   },
   "quote_form": {
     "tag": "Request Pricing",

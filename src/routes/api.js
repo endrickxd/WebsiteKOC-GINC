@@ -7,7 +7,7 @@ const jobController = require('../controllers/jobController');
 const reviewController = require('../controllers/reviewController');
 
 router.get('/reviews', reviewController.getReviews);
-router.post('/reviews', reviewController.createReview);
+router.post('/reviews', upload.single('image'), reviewController.createReview);
 
 router.post('/quote', quoteController.sendQuoteRequest);
 

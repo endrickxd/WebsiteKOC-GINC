@@ -20,7 +20,6 @@ exports.createReview = async (req, res) => {
   try {
     const { name, stars, comment } = req.body;
 
-    // Validate inputs
     if (!name || !stars || !comment) {
       return res.status(400).json({
         success: false,
@@ -36,9 +35,11 @@ exports.createReview = async (req, res) => {
       });
     }
 
+    const imagePath = req.file ? `/uploads/${req.file.filename}` : null;
+
     const result = await dbQuery.run(
-      'INSERT INTO reviews (name, stars, comment) VALUES (?, ?, ?)',
-      [name.trim(), rating, comment.trim()]
+      'INSERT INTO reviews (name, stars, comment, image) VALUES (?, ?, ?, ?)',
+      [name.trim(), rating, comment.trim(), imagePath]
     );
 
     const newReview = await dbQuery.get('SELECT * FROM reviews WHERE id = ?', [result.id]);

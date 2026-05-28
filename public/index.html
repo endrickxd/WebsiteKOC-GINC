@@ -482,6 +482,18 @@
               <textarea id="review-comment" name="comment" required rows="4" class="form-input" data-i18n-placeholder="reviews.label_comment" placeholder="Review Message"></textarea>
             </div>
 
+            <div class="form-group flex-col mt-4">
+              <label class="form-label" data-i18n="reviews.label_photo">Project Photograph (Optional)</label>
+              <div class="upload-zone card-outer" id="review-upload-zone">
+                <div class="card-inner upload-inner p-4 flex-col items-center justify-center text-center">
+                  <i class="ph-light ph-image upload-icon" style="font-size: 1.8rem;"></i>
+                  <span class="upload-zone-text mt-1" style="font-size: 0.8rem;" data-i18n="reviews.upload_prompt">Drag photo here or browse</span>
+                  <span class="upload-filename mt-1 text-xs opacity-60" id="review-upload-filename"></span>
+                  <input type="file" id="review-image" name="image" accept="image/*" class="hidden-file-input">
+                </div>
+              </div>
+            </div>
+
             <button type="submit" class="btn-primary mt-6 w-full justify-center">
               <span class="btn-text" data-i18n="reviews.submit">Submit Review</span>
               <span class="btn-icon-wrapper">

@@ -974,6 +974,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const dateOption = { year: 'numeric', month: 'short', day: 'numeric' };
       const formattedDate = new Date(review.date).toLocaleDateString(currentLanguage, dateOption);
 
+      const imageHTML = review.image ? `
+        <div class="portfolio-image-wrapper mt-4" data-index="-1" style="cursor: pointer; max-width: 320px; aspect-ratio: 16/10;">
+          <img src="${review.image}" alt="Work photo by ${escapeHTML(review.name)}" class="portfolio-image" onerror="this.style.display='none';">
+          <div class="portfolio-hover-overlay">
+            <div class="zoom-icon-circle" style="width: 2.5rem; height: 2.5rem; font-size: 1.1rem;">
+              <i class="ph-light ph-magnifying-glass-plus"></i>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
       return `
         <div class="card-outer review-item-card mb-4 animate-on-scroll in-view">
           <div class="card-inner p-6 flex-col">
@@ -983,10 +994,13 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="stars mt-2">${starsHTML}</div>
             <p class="review-text mt-4">"${escapeHTML(review.comment)}"</p>
+            ${imageHTML}
           </div>
         </div>
       `;
     }).join('');
+
+    bindLightboxTriggers();
   }
 
   function escapeHTML(str) {
@@ -1015,24 +1029,79 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   
+  const reviewUploadZone = document.getElementById('review-upload-zone');
+  const reviewFileInput = document.getElementById('review-image');
+  const reviewFilenameDisplay = document.getElementById('review-upload-filename');
+
+  if (reviewUploadZone && reviewFileInput && reviewFilenameDisplay) {
+    reviewUploadZone.addEventListener('click', () => {
+      reviewFileInput.click();
+    });
+
+    reviewFileInput.addEventListener('change', () => {
+      handleReviewFileSelection(reviewFileInput.files[0]);
+    });
+
+    reviewUploadZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      reviewUploadZone.classList.add('accent-card-outer');
+    });
+
+    ['dragleave', 'dragend'].forEach(evt => {
+      reviewUploadZone.addEventListener(evt, () => {
+        reviewUploadZone.classList.remove('accent-card-outer');
+      });
+    });
+
+    reviewUploadZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      reviewUploadZone.classList.remove('accent-card-outer');
+      
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        reviewFileInput.files = dataTransfer.files;
+        handleReviewFileSelection(file);
+      }
+    });
+
+    function handleReviewFileSelection(file) {
+      if (!file) {
+        reviewFilenameDisplay.textContent = '';
+        return;
+      }
+
+      if (!file.type.startsWith('image/')) {
+        alert('Only image files are allowed!');
+        reviewFileInput.value = '';
+        reviewFilenameDisplay.textContent = '';
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert('File size exceeds the 5MB limit.');
+        reviewFileInput.value = '';
+        reviewFilenameDisplay.textContent = '';
+        return;
+      }
+
+      reviewFilenameDisplay.textContent = file.name;
+    }
+  }
+
   if (reviewForm) {
     reviewForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       
-      const formData = {
-        name: document.getElementById('review-name').value,
-        stars: parseInt(starInput.value),
-        comment: document.getElementById('review-comment').value
-      };
-
+      const submissionData = new FormData(reviewForm);
       reviewFeedback.className = 'form-feedback';
       reviewFeedback.textContent = '';
 
       try {
         const response = await fetch('/api/reviews', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
+          body: submissionData
         });
         
         const result = await response.json();
@@ -1050,6 +1119,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         
         reviewForm.reset();
+        if (reviewFilenameDisplay) reviewFilenameDisplay.textContent = '';
         starBtns.forEach(b => b.classList.add('active'));
         starInput.value = 5;
         
@@ -1065,18 +1135,46 @@ document.addEventListener('DOMContentLoaded', () => {
           window.showToast(title, msg, 'success');
         }
         
-        const simulatedReview = {
-          name: formData.name,
-          stars: formData.stars,
-          comment: formData.comment,
-          date: new Date().toISOString()
-        };
-        localMockReviews.unshift(simulatedReview);
-        renderReviews(localMockReviews);
-        
-        reviewForm.reset();
-        starBtns.forEach(b => b.classList.add('active'));
-        starInput.value = 5;
+        const nameVal = document.getElementById('review-name').value;
+        const starsVal = parseInt(starInput.value);
+        const commentVal = document.getElementById('review-comment').value;
+        const file = reviewFileInput ? reviewFileInput.files[0] : null;
+
+        if (file) {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const simulatedReview = {
+              name: nameVal,
+              stars: starsVal,
+              comment: commentVal,
+              image: reader.result,
+              date: new Date().toISOString()
+            };
+            localMockReviews.unshift(simulatedReview);
+            renderReviews(localMockReviews);
+            
+            reviewForm.reset();
+            if (reviewFilenameDisplay) reviewFilenameDisplay.textContent = '';
+            starBtns.forEach(b => b.classList.add('active'));
+            starInput.value = 5;
+          };
+          reader.readAsDataURL(file);
+        } else {
+          const simulatedReview = {
+            name: nameVal,
+            stars: starsVal,
+            comment: commentVal,
+            image: null,
+            date: new Date().toISOString()
+          };
+          localMockReviews.unshift(simulatedReview);
+          renderReviews(localMockReviews);
+          
+          reviewForm.reset();
+          if (reviewFilenameDisplay) reviewFilenameDisplay.textContent = '';
+          starBtns.forEach(b => b.classList.add('active'));
+          starInput.value = 5;
+        }
       }
     });
   }
