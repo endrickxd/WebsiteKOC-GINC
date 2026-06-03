@@ -938,15 +938,17 @@ document.addEventListener('DOMContentLoaded', () => {
   
   async function fetchReviews() {
     if (!reviewsFeed) return;
-    
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 2500);
     try {
-      const response = await fetch('/api/reviews');
+      const response = await fetch('/api/reviews', { signal: controller.signal });
+      clearTimeout(timeoutId);
       if (!response.ok) throw new Error('Network error');
       const result = await response.json();
-      
-      if (!result.success) throw new Error(result.message);
+      if (!result || !result.success) throw new Error('Invalid response');
       renderReviews(result.data);
     } catch (error) {
+      clearTimeout(timeoutId);
       console.warn('[Reviews] Backend offline or blocked by CORS. Loading local mock reviews.');
       renderReviews(localMockReviews);
     }

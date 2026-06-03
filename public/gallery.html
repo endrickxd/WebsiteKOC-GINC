@@ -106,22 +106,55 @@
   </div>
 
   <footer class="footer py-16 mt-20">
-    <div class="container footer-content flex justify-between items-center">
-      <div class="footer-left flex-col">
+    <div class="container footer-grid">
+      <div class="footer-col brand-col flex-col">
         <div class="logo">
-          <img src="/assets/logo.svg" alt="KOC&G Logo" style="width: 24px; height: 24px; margin-right: 8px; vertical-align: middle;">
+          <img src="/assets/logo.svg" alt="KOC&G Logo" style="width: 28px; height: 28px; margin-right: 8px; vertical-align: middle;">
           <span class="logo-text">KOC&G <span class="accent-text">INC</span></span>
         </div>
-        <p class="footer-copy mt-4">&copy; 2026 KOC&G INC. <span data-i18n="footer.rights">All rights reserved.</span></p>
+        <p class="footer-desc mt-4" data-i18n="footer.desc">Premier glazing and aluminum installations, engineering high-performance curtain walls, storefronts, and architectural metal systems built to last.</p>
       </div>
-      <div class="footer-right text-right">
-        <div class="footer-tagline" data-i18n="footer.design">Designed like a high-end agency.</div>
-        <div class="social-links mt-4">
-          <a href="#" aria-label="LinkedIn"><i class="ph-light ph-linkedin-logo"></i></a>
-          <a href="#" aria-label="Instagram"><i class="ph-light ph-instagram-logo"></i></a>
-          <a href="#" aria-label="YouTube"><i class="ph-light ph-youtube-logo"></i></a>
-        </div>
+      <div class="footer-col links-col">
+        <h4 class="footer-col-title" data-i18n="footer.col_links">Quick Links</h4>
+        <ul class="footer-links-list mt-4 flex-col">
+          <li><a href="/index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="/index.html#about" data-i18n="nav.about">About Us</a></li>
+          <li><a href="/index.html#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="/index.html#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+          <li><a href="/index.html#team" data-i18n="nav.team">Our Team</a></li>
+          <li><a href="/index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
       </div>
+      <div class="footer-col services-col">
+        <h4 class="footer-col-title" data-i18n="footer.col_services">Our Services</h4>
+        <ul class="footer-links-list mt-4 flex-col">
+          <li><a href="/index.html#services" data-i18n="services.s1_title">Glass Systems</a></li>
+          <li><a href="/index.html#services" data-i18n="services.s2_title">Curtain Wall Systems</a></li>
+          <li><a href="/index.html#services" data-i18n="services.s3_title">Storefront Systems</a></li>
+          <li><a href="/index.html#services" data-i18n="services.s4_title">Panel Systems</a></li>
+          <li><a href="/index.html#services" data-i18n="services.s5_title">Specialized Work</a></li>
+        </ul>
+      </div>
+      <div class="footer-col contact-col">
+        <h4 class="footer-col-title" data-i18n="footer.col_contact">Contact Us</h4>
+        <ul class="footer-contact-list mt-4 flex-col">
+          <li class="flex items-center gap-2">
+            <i class="ph-light ph-phone"></i>
+            <a href="tel:+5045160006" class="hover-link">+504 516-0006</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="ph-light ph-envelope-simple"></i>
+            <a href="mailto:kocyg@icloud.com" class="hover-link">kocyg@icloud.com</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="ph-light ph-clock"></i>
+            <span class="opacity-80" data-i18n="footer.hours">Mon - Fri: 8:00 AM - 5:00 PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom mt-12 pt-8 flex justify-between items-center">
+      <p class="footer-copy">&copy; 2026 KOC&G INC. <span data-i18n="footer.rights">All rights reserved.</span></p>
     </div>
   </footer>
 

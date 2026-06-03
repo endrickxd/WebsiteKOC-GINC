@@ -80,7 +80,7 @@
     "tag": "Liderazgo y Fuerza de Campo",
     "title": "Los Expertos Detrás de la Estructura",
     "subtitle": "Nuestro equipo aporta décadas de experiencia combinada en ingeniería, instalación y gestión de proyectos.",
-    "t1_role": "Director Ejecutivo y Fundador",
+    "t1_role": "Director Ejecutivo",
     "t2_role": "Director de Operaciones de Campo",
     "t3_role": "Ingeniero Estructural Principal",
     "t4_role": "Estimador Senior y Director de Proyectos"
@@ -151,6 +151,10 @@
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
-    "design": "Diseñado como un desarrollo de agencia."
+    "desc": "Instalaciones de vidrio y aluminio de primera calidad, diseñando muros cortina de alto rendimiento, fachadas comerciales y sistemas metálicos arquitectónicos duraderos.",
+    "col_links": "Enlaces Rápidos",
+    "col_services": "Nuestros Servicios",
+    "col_contact": "Contacto",
+    "hours": "Lun - Vie: 8:00 AM - 5:00 PM"
   }
 }

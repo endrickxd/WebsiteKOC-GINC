@@ -80,7 +80,7 @@
     "tag": "Leadership & Field Force",
     "title": "The Experts Behind the Structure",
     "subtitle": "Our team brings decades of combined engineering, installation, and project management expertise.",
-    "t1_role": "Chief Executive Officer & Founder",
+    "t1_role": "Chief Executive Officer",
     "t2_role": "Director of Field Operations",
     "t3_role": "Lead Structural Engineer",
     "t4_role": "Senior Estimator & Project Manager"
@@ -151,6 +151,10 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "design": "Designed like a high-end agency."
+    "desc": "Premier glazing and aluminum installations, engineering high-performance curtain walls, storefronts, and architectural metal systems built to last.",
+    "col_links": "Quick Links",
+    "col_services": "Our Services",
+    "col_contact": "Contact Us",
+    "hours": "Mon - Fri: 8:00 AM - 5:00 PM"
   }
 }
