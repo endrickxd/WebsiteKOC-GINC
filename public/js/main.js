@@ -1630,6 +1630,35 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
+      document.querySelectorAll('.section-header').forEach(header => {
+        gsap.from(header.querySelectorAll('.eyebrow, .section-title, .section-subtitle'), {
+          scrollTrigger: {
+            trigger: header,
+            start: 'top 85%',
+            toggleActions: 'play none none none'
+          },
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: 'power2.out'
+        });
+      });
+
+      if (document.querySelector('.footer')) {
+        gsap.from('.footer .footer-col', {
+          scrollTrigger: {
+            trigger: '.footer',
+            start: 'top 90%',
+            toggleActions: 'play none none none'
+          },
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: 'power2.out'
+        });
+      }
       
       scrollElements.forEach(el => el.classList.add('in-view'));
       
