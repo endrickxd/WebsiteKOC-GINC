@@ -32,6 +32,14 @@
   </style>
 </head>
 <body>
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner flex-col items-center">
+      <img src="/assets/logo.svg" alt="KOC&G Logo" class="preloader-logo" style="width: 80px; height: 80px;">
+      <div class="preloader-progress mt-6">
+        <div class="preloader-progress-bar" id="preloader-progress-bar"></div>
+      </div>
+    </div>
+  </div>
 
   <div class="mesh-glow mesh-glow-1"></div>
   <div class="mesh-glow mesh-glow-2"></div>
@@ -145,6 +153,28 @@
   </section>
 
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="success-modal-overlay" id="success-modal" role="dialog" aria-hidden="true">
+    <div class="success-modal-card card-outer">
+      <div class="card-inner p-10 flex-col items-center text-center">
+        <svg class="checkmark-svg" viewBox="0 0 52 52">
+          <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+        <h3 class="success-title mt-4" id="success-modal-title"></h3>
+        <p class="success-desc mt-4" id="success-modal-desc"></p>
+        <button class="btn-primary mt-8 w-full justify-center" id="success-modal-close">
+          <span class="btn-text" data-i18n="reviews.close_btn">Close</span>
+          <span class="btn-icon-wrapper">
+            <i class="ph-light ph-x"></i>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
 
   <script src="/js/main.js"></script>
 </body>

@@ -27,40 +27,40 @@ exports.sendQuoteRequest = async (req, res) => {
         Message: ${message}
       `,
       html: `
-        <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; color: #111; line-height: 1.6; border: 1px solid #e1e8ed; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-          <div style="background-color: #050a11; padding: 24px; text-align: center;">
-            <h1 style="color: #e6f1ff; margin: 0; font-size: 24px; font-weight: 600; letter-spacing: 0.05em;">KOC&G INC</h1>
-            <span style="color: #b0c4de; font-size: 12px; text-transform: uppercase; tracking: 0.1em;">Building the Future</span>
+        <div style="font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #f0f4f9; background-color: #050a11; border: 1px solid #1c2b3e; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.45);">
+          <div style="background: linear-gradient(135deg, #050a11 0%, #0c182a 100%); padding: 32px 24px; text-align: center; border-bottom: 1px solid #1c2b3e;">
+            <div style="font-size: 28px; font-weight: 800; color: #e6f1ff; letter-spacing: 0.08em; text-transform: uppercase; margin: 0;">KOC&G <span style="color: #b0c4de;">INC</span></div>
+            <div style="color: #8fa0b5; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; margin-top: 6px;">Building the Future</div>
           </div>
-          <div style="padding: 24px; background: #ffffff;">
-            <h2 style="color: #050a11; margin-top: 0; border-bottom: 2px solid #f0f4f8; padding-bottom: 12px; font-size: 18px;">New Quotation Request</h2>
+          <div style="padding: 32px 24px;">
+            <div style="font-size: 20px; font-weight: 700; color: #e6f1ff; margin-bottom: 24px; border-left: 3px solid #b0c4de; padding-left: 12px;">New Quotation Request</div>
             
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
               <tr>
-                <td style="padding: 8px 0; font-weight: bold; color: #555; width: 30%;">Name:</td>
-                <td style="padding: 8px 0; color: #111;">${name}</td>
+                <td style="padding: 12px 0; border-bottom: 1px solid #132237; font-size: 14px; font-weight: 600; color: #8fa0b5; width: 35%;">Client / Company:</td>
+                <td style="padding: 12px 0; border-bottom: 1px solid #132237; font-size: 15px; color: #f0f4f9; font-weight: 500;">${name}</td>
               </tr>
               <tr>
-                <td style="padding: 8px 0; font-weight: bold; color: #555;">Email:</td>
-                <td style="padding: 8px 0; color: #111;"><a href="mailto:${email}" style="color: #0066cc; text-decoration: none;">${email}</a></td>
+                <td style="padding: 12px 0; border-bottom: 1px solid #132237; font-size: 14px; font-weight: 600; color: #8fa0b5;">Email Address:</td>
+                <td style="padding: 12px 0; border-bottom: 1px solid #132237; font-size: 15px; color: #f0f4f9;"><a href="mailto:${email}" style="color: #e6f1ff; text-decoration: underline;">${email}</a></td>
               </tr>
               <tr>
-                <td style="padding: 8px 0; font-weight: bold; color: #555;">Phone:</td>
-                <td style="padding: 8px 0; color: #111;">${phone || 'Not provided'}</td>
+                <td style="padding: 12px 0; border-bottom: 1px solid #132237; font-size: 14px; font-weight: 600; color: #8fa0b5;">Phone Number:</td>
+                <td style="padding: 12px 0; border-bottom: 1px solid #132237; font-size: 15px; color: #f0f4f9;">${phone || 'Not provided'}</td>
               </tr>
               <tr>
-                <td style="padding: 8px 0; font-weight: bold; color: #555;">Project Type:</td>
-                <td style="padding: 8px 0; color: #111;"><span style="background: #eef2f6; padding: 4px 8px; border-radius: 4px; font-size: 14px; font-weight: 500;">${projectType}</span></td>
+                <td style="padding: 12px 0; border-bottom: 1px solid #132237; font-size: 14px; font-weight: 600; color: #8fa0b5;">System Glazing:</td>
+                <td style="padding: 12px 0; border-bottom: 1px solid #132237; font-size: 14px; color: #050a11;"><span style="background-color: #b0c4de; padding: 4px 10px; border-radius: 4px; font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; display: inline-block;">${projectType}</span></td>
               </tr>
             </table>
 
-            <div style="margin-top: 20px;">
-              <strong style="color: #555; display: block; margin-bottom: 8px;">Detailed Message:</strong>
-              <div style="background-color: #f7f9fa; border-left: 4px solid #b0c4de; padding: 16px; border-radius: 4px; font-style: italic; white-space: pre-wrap; color: #333;">${message}</div>
+            <div style="background-color: #0c182a; border-left: 3px solid #b0c4de; border-radius: 8px; padding: 20px; margin-top: 20px;">
+              <div style="font-size: 13px; font-weight: 700; color: #8fa0b5; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px;">Scope & Specifications:</div>
+              <div style="font-size: 14px; line-height: 1.7; color: #f0f4f9; white-space: pre-wrap;">${message}</div>
             </div>
           </div>
-          <div style="background-color: #f7f9fa; padding: 16px; text-align: center; border-top: 1px solid #e1e8ed; font-size: 11px; color: #888;">
-            This email was sent dynamically via the KOC&G INC corporate website contact gateway.
+          <div style="background-color: #03060a; padding: 20px; text-align: center; border-top: 1px solid #1c2b3e; font-size: 11px; color: #8fa0b5; letter-spacing: 0.02em;">
+            This transmission was generated securely via the KOC&G INC quotation gateway.
           </div>
         </div>
       `

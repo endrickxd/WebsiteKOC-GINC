@@ -98,7 +98,8 @@
     "success": "Review submitted successfully! Thank you.",
     "error": "Failed to submit review. Please try again.",
     "label_photo": "Project Photograph (Optional)",
-    "upload_prompt": "Drag photo here or browse"
+    "upload_prompt": "Drag photo here or browse",
+    "close_btn": "Close"
   },
   "quote_form": {
     "tag": "Request Pricing",

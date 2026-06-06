@@ -4,6 +4,114 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let currentLanguage = localStorage.getItem('kocg_lang') || 'en';
   let translations = {};
+  window.preloaderFinished = !document.getElementById('preloader') || !!sessionStorage.getItem('kocg_visited');
+
+  const cursorRing = document.getElementById('custom-cursor');
+  const cursorDot = document.getElementById('custom-cursor-dot');
+
+  if (cursorRing && cursorDot) {
+    let mouseActive = false;
+
+    window.addEventListener('mousemove', (e) => {
+      if (!mouseActive) {
+        document.body.classList.add('custom-cursor-active');
+        cursorRing.style.opacity = '1';
+        cursorDot.style.opacity = '1';
+        mouseActive = true;
+      }
+      gsap.set(cursorDot, { x: e.clientX, y: e.clientY });
+      gsap.to(cursorRing, { x: e.clientX, y: e.clientY, duration: 0.12, ease: 'power2.out' });
+    });
+
+    window.addEventListener('mouseleave', () => {
+      cursorRing.style.opacity = '0';
+      cursorDot.style.opacity = '0';
+    });
+
+    window.addEventListener('mouseenter', () => {
+      if (mouseActive) {
+        cursorRing.style.opacity = '1';
+        cursorDot.style.opacity = '1';
+      }
+    });
+
+    const interactiveSelectors = 'a, button, select, input, textarea, .portfolio-image-wrapper, .upload-zone, [role="button"]';
+    
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest(interactiveSelectors)) {
+        cursorRing.classList.add('hover');
+        cursorDot.classList.add('hover');
+      }
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest(interactiveSelectors)) {
+        cursorRing.classList.remove('hover');
+        cursorDot.classList.remove('hover');
+      }
+    });
+  }
+
+  const preloader = document.getElementById('preloader');
+  const progressBar = document.getElementById('preloader-progress-bar');
+
+  if (preloader) {
+    if (!!sessionStorage.getItem('kocg_visited')) {
+      preloader.style.display = 'none';
+      window.preloaderFinished = true;
+    } else {
+      window.preloaderFinished = false;
+      const preloaderTl = gsap.timeline({
+        onComplete: () => {
+          gsap.to(preloader, {
+            opacity: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+            onComplete: () => {
+              preloader.style.display = 'none';
+              window.preloaderFinished = true;
+              sessionStorage.setItem('kocg_visited', 'true');
+              if (typeof window.triggerHeroEntrance === 'function') {
+                window.triggerHeroEntrance();
+              }
+            }
+          });
+        }
+      });
+      preloaderTl.fromTo('.preloader-logo', 
+        { opacity: 0, scale: 0.8 }, 
+        { opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out' }
+      );
+      preloaderTl.to(progressBar, 
+        { width: '100%', duration: 1.2, ease: 'power2.inOut' },
+        '-=0.2'
+      );
+      preloaderTl.to('.preloader-logo',
+        { scale: 0.9, opacity: 0.8, duration: 0.4, ease: 'power2.in' }
+      );
+    }
+  }
+
+  window.triggerSuccessModal = function(title, message) {
+    const modal = document.getElementById('success-modal');
+    const modalTitle = document.getElementById('success-modal-title');
+    const modalDesc = document.getElementById('success-modal-desc');
+    const modalClose = document.getElementById('success-modal-close');
+    if (modal && modalTitle && modalDesc) {
+      modalTitle.textContent = title;
+      modalDesc.innerHTML = message;
+      modal.classList.add('active');
+      const closeModal = () => {
+        modal.classList.remove('active');
+      };
+      modalClose.onclick = closeModal;
+      modal.onclick = (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      };
+    }
+  };
 
   
   const themeToggleBtn = document.getElementById('theme-toggle');
@@ -1115,9 +1223,9 @@ document.addEventListener('DOMContentLoaded', () => {
         reviewFeedback.className = 'form-feedback success';
         const msg = translations.reviews && translations.reviews.success ? translations.reviews.success : 'Review submitted successfully!';
         reviewFeedback.textContent = msg;
-        if (window.showToast) {
+        if (window.triggerSuccessModal) {
           const title = currentLanguage === 'es' ? '¡Reseña Recibida!' : 'Review Submitted!';
-          window.showToast(title, msg, 'success');
+          window.triggerSuccessModal(title, msg);
         }
         
         reviewForm.reset();
@@ -1132,9 +1240,9 @@ document.addEventListener('DOMContentLoaded', () => {
         reviewFeedback.className = 'form-feedback success';
         const msg = translations.reviews && translations.reviews.success ? translations.reviews.success : 'Review submitted successfully!';
         reviewFeedback.textContent = msg;
-        if (window.showToast) {
+        if (window.triggerSuccessModal) {
           const title = currentLanguage === 'es' ? '¡Reseña Recibida!' : 'Review Submitted!';
-          window.showToast(title, msg, 'success');
+          window.triggerSuccessModal(title, msg);
         }
         
         const nameVal = document.getElementById('review-name').value;
@@ -1227,14 +1335,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         quoteFeedback.className = 'form-feedback success';
         let successMsg = getTranslationValue(translations, 'quote_form.success');
-        if (window.showToast) {
-          const title = currentLanguage === 'es' ? '¡Cotización Enviada!' : 'Quote Request Transmitted!';
-          window.showToast(title, successMsg, 'success');
-        }
+        let fullMsg = successMsg;
         if (result.previewUrl) {
-          successMsg += `<br><a href="${result.previewUrl}" target="_blank" class="accent-text" style="display:inline-block; margin-top:8px; text-decoration:underline;">[Dev Preview] View Sent Email (Ethereal) ↗</a>`;
+          fullMsg += `<br><a href="${result.previewUrl}" target="_blank" class="accent-text" style="display:inline-block; margin-top:12px; text-decoration:underline; font-weight:600;">[Dev Preview] View Sent Email (Ethereal) ↗</a>`;
         }
-        quoteFeedback.innerHTML = successMsg;
+        quoteFeedback.innerHTML = fullMsg;
+        if (window.triggerSuccessModal) {
+          const title = currentLanguage === 'es' ? '¡Solicitud Recibida!' : 'Quotation Submitted!';
+          window.triggerSuccessModal(title, fullMsg);
+        }
         quoteForm.reset();
       } catch (error) {
         console.error('[-] Quote Submission Error:', error);
@@ -1351,14 +1460,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         careerFeedback.className = 'form-feedback success';
         let successMsg = getTranslationValue(translations, 'careers.success');
-        if (window.showToast) {
-          const title = currentLanguage === 'es' ? '¡Candidatura Recibida!' : 'Application Submitted!';
-          window.showToast(title, successMsg, 'success');
-        }
+        let fullMsg = successMsg;
         if (result.previewUrl) {
-          successMsg += `<br><a href="${result.previewUrl}" target="_blank" class="accent-text" style="display:inline-block; margin-top:8px; text-decoration:underline;">[Dev Preview] View Sent Email (Ethereal) ↗</a>`;
+          fullMsg += `<br><a href="${result.previewUrl}" target="_blank" class="accent-text" style="display:inline-block; margin-top:12px; text-decoration:underline; font-weight:600;">[Dev Preview] View Sent Email (Ethereal) ↗</a>`;
         }
-        careerFeedback.innerHTML = successMsg;
+        careerFeedback.innerHTML = fullMsg;
+        if (window.triggerSuccessModal) {
+          const title = currentLanguage === 'es' ? '¡Candidatura Recibida!' : 'Application Submitted!';
+          window.triggerSuccessModal(title, fullMsg);
+        }
         
         careerForm.reset();
         filenameDisplay.textContent = '';
@@ -1404,37 +1514,33 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       
-      if (document.querySelector('.hero-section')) {
+      window.triggerHeroEntrance = function() {
+        if (!document.querySelector('.hero-section')) return;
         const heroTl = gsap.timeline();
-        
         heroTl.from('.hero-section .eyebrow', {
           y: 30,
           opacity: 0,
           duration: 0.8,
           ease: 'power3.out'
         });
-        
         heroTl.from('.hero-section .hero-title', {
           y: 40,
           opacity: 0,
           duration: 1,
           ease: 'power3.out'
         }, '-=0.6');
-        
         heroTl.from('.hero-section .hero-desc', {
           y: 30,
           opacity: 0,
           duration: 0.8,
           ease: 'power3.out'
         }, '-=0.6');
-        
         heroTl.from('.hero-section .hero-ctas', {
           y: 20,
           opacity: 0,
           duration: 0.6,
           ease: 'power3.out'
         }, '-=0.4');
-        
         heroTl.from('.hero-logo-showcase', {
           scale: 0.8,
           opacity: 0,
@@ -1446,6 +1552,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (logoShowcase) logoShowcase.classList.add('floating');
           }
         }, '-=0.8');
+      };
+
+      if (window.preloaderFinished) {
+        window.triggerHeroEntrance();
       }
 
       
