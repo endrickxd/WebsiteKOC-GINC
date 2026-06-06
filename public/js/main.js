@@ -19,8 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
         cursorDot.style.opacity = '1';
         mouseActive = true;
       }
-      gsap.set(cursorDot, { x: e.clientX, y: e.clientY });
-      gsap.to(cursorRing, { x: e.clientX, y: e.clientY, duration: 0.12, ease: 'power2.out' });
+      gsap.set(cursorDot, { x: e.clientX, y: e.clientY, xPercent: -50, yPercent: -50 });
+      gsap.to(cursorRing, { x: e.clientX, y: e.clientY, xPercent: -50, yPercent: -50, duration: 0.12, ease: 'power2.out' });
     });
 
     window.addEventListener('mouseleave', () => {
