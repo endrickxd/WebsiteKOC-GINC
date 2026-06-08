@@ -2,7 +2,6 @@ const nodemailer = require('nodemailer');
 
 let transporterInstance = null;
 
-// Retrieves or initializes the cached transporter instance
 async function getTransporter() {
   if (transporterInstance) return transporterInstance;
 
@@ -10,15 +9,16 @@ async function getTransporter() {
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS;
 
-  // Use Ethereal test SMTP if in dev mode and credentials are empty
-  if (isDev && (!smtpUser || !smtpPass)) {
-    console.log('[Nodemailer] SMTP credentials missing in development. Generating Ethereal test account...');
+  if (!smtpUser || !smtpPass) {
+    console.log('[Nodemailer] SMTP credentials missing. Generating Ethereal test account with timeout...');
     try {
-      const testAccount = await nodemailer.createTestAccount();
-      console.log(`[Nodemailer] Ethereal account generated:`);
-      console.log(` - User: ${testAccount.user}`);
-      console.log(` - Host: ${testAccount.smtp.host}`);
-
+      const testAccountPromise = nodemailer.createTestAccount();
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Ethereal Account Generation Timeout')), 3000)
+      );
+      const testAccount = await Promise.race([testAccountPromise, timeoutPromise]);
+      
+      console.log(`[Nodemailer] Ethereal account generated successfully.`);
       transporterInstance = nodemailer.createTransport({
         host: testAccount.smtp.host,
         port: testAccount.smtp.port,
@@ -26,11 +26,14 @@ async function getTransporter() {
         auth: {
           user: testAccount.user,
           pass: testAccount.pass
-        }
+        },
+        connectionTimeout: 5000,
+        greetingTimeout: 5000,
+        socketTimeout: 5000
       });
       return transporterInstance;
     } catch (err) {
-      console.warn('[Nodemailer] Failed to create Ethereal account. Using Console Logger fallback.');
+      console.warn('[Nodemailer] Ethereal account generation failed or timed out. Using Console Logger fallback.');
       transporterInstance = {
         sendMail: async (options) => {
           console.log('\n--- MAIL LOG FALLBACK ---');
@@ -49,21 +52,22 @@ async function getTransporter() {
     }
   }
 
-  // Production Transporter using environment variables
   transporterInstance = nodemailer.createTransport({
     host: process.env.SMTP_HOST || 'smtp.ethereal.email',
     port: parseInt(process.env.SMTP_PORT) || 587,
     secure: process.env.SMTP_SECURE === 'true',
     auth: {
-      user: smtpUser || '',
-      pass: smtpPass || ''
-    }
+      user: smtpUser,
+      pass: smtpPass
+    },
+    connectionTimeout: 5000,
+    greetingTimeout: 5000,
+    socketTimeout: 5000
   });
 
   return transporterInstance;
 }
 
-// Wrapper utility to send emails and output Ethereal previews in the console
 async function sendMail(mailOptions) {
   const transporter = await getTransporter();
   const info = await transporter.sendMail(mailOptions);

@@ -2227,63 +2227,7 @@ body.light-theme .filter-btn.active {
   color: var(--text-dark);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  body.custom-cursor-active {
-    cursor: none;
-  }
-  body.custom-cursor-active a,
-  body.custom-cursor-active button,
-  body.custom-cursor-active select,
-  body.custom-cursor-active input,
-  body.custom-cursor-active textarea,
-  body.custom-cursor-active [role="button"],
-  body.custom-cursor-active .portfolio-image-wrapper,
-  body.custom-cursor-active .upload-zone {
-    cursor: none;
-  }
-}
 
-.custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 32px;
-  height: 32px;
-  border: 1.5px solid var(--accent-metallic);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 999999;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  transition: width 0.3s var(--ease-spring), height 0.3s var(--ease-spring), background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
-}
-
-.custom-cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  background-color: var(--accent-bright);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 1000000;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  transition: opacity 0.3s ease, transform 0.2s ease;
-}
-
-.custom-cursor.hover {
-  width: 54px;
-  height: 54px;
-  background-color: rgba(176, 196, 222, 0.08);
-  border-color: var(--accent-bright);
-}
-
-.custom-cursor-dot.hover {
-  transform: translate(-50%, -50%) scale(1.5);
-  background-color: var(--accent-bright);
-}
 
 .preloader {
   position: fixed;
@@ -2418,4 +2362,39 @@ body.light-theme .success-modal-card {
   font-size: 1.05rem;
   color: var(--text-muted);
   line-height: 1.6;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #03060a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(176, 196, 222, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-bright);
+}
+
+body.light-theme ::-webkit-scrollbar-track {
+  background: #f0f4f9;
+}
+
+body.light-theme ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(176, 196, 222, 0.2) #03060a;
 }

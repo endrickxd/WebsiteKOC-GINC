@@ -6,51 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let translations = {};
   window.preloaderFinished = !document.getElementById('preloader') || !!sessionStorage.getItem('kocg_visited');
 
-  const cursorRing = document.getElementById('custom-cursor');
-  const cursorDot = document.getElementById('custom-cursor-dot');
 
-  if (cursorRing && cursorDot) {
-    let mouseActive = false;
-
-    window.addEventListener('mousemove', (e) => {
-      if (!mouseActive) {
-        document.body.classList.add('custom-cursor-active');
-        cursorRing.style.opacity = '1';
-        cursorDot.style.opacity = '1';
-        mouseActive = true;
-      }
-      gsap.set(cursorDot, { x: e.clientX, y: e.clientY, xPercent: -50, yPercent: -50 });
-      gsap.to(cursorRing, { x: e.clientX, y: e.clientY, xPercent: -50, yPercent: -50, duration: 0.12, ease: 'power2.out' });
-    });
-
-    window.addEventListener('mouseleave', () => {
-      cursorRing.style.opacity = '0';
-      cursorDot.style.opacity = '0';
-    });
-
-    window.addEventListener('mouseenter', () => {
-      if (mouseActive) {
-        cursorRing.style.opacity = '1';
-        cursorDot.style.opacity = '1';
-      }
-    });
-
-    const interactiveSelectors = 'a, button, select, input, textarea, .portfolio-image-wrapper, .upload-zone, [role="button"]';
-    
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(interactiveSelectors)) {
-        cursorRing.classList.add('hover');
-        cursorDot.classList.add('hover');
-      }
-    });
-
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(interactiveSelectors)) {
-        cursorRing.classList.remove('hover');
-        cursorDot.classList.remove('hover');
-      }
-    });
-  }
 
   const preloader = document.getElementById('preloader');
   const progressBar = document.getElementById('preloader-progress-bar');
