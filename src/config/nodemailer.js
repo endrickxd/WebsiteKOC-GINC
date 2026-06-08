@@ -70,17 +70,24 @@ async function getTransporter() {
 
 async function sendMail(mailOptions) {
   const transporter = await getTransporter();
-  const info = await transporter.sendMail(mailOptions);
-  
-  if (info) {
-    const previewUrl = nodemailer.getTestMessageUrl(info);
-    if (previewUrl) {
-      console.log(`[Nodemailer] Email Sent! Message ID: ${info.messageId}`);
-      console.log(`[Nodemailer] Preview Email Link: ${previewUrl}`);
-      info.previewUrl = previewUrl;
+  try {
+    const info = await transporter.sendMail(mailOptions);
+    if (info && info.messageId && !info.messageId.startsWith('console-log-')) {
+      const previewUrl = nodemailer.getTestMessageUrl(info);
+      if (previewUrl) {
+        console.log(`[Nodemailer] Email Sent! Message ID: ${info.messageId}`);
+        console.log(`[Nodemailer] Preview Email Link: ${previewUrl}`);
+        info.previewUrl = previewUrl;
+      }
     }
+    return info;
+  } catch (error) {
+    console.warn('[Nodemailer] Failed to send email via SMTP transporter. Falling back to Console Logger mock response:', error.message);
+    return {
+      messageId: 'console-log-' + Date.now(),
+      previewUrl: null
+    };
   }
-  return info;
 }
 
 module.exports = { sendMail };
