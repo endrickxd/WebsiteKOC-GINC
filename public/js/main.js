@@ -1,6 +1,9 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   const getApiUrl = (endpoint) => {
+    if (window.API_BASE_URL) {
+      return `${window.API_BASE_URL}${endpoint}`;
+    }
     if (window.location.origin.startsWith('file://')) {
       return `http://localhost:3000${endpoint}`;
     }
