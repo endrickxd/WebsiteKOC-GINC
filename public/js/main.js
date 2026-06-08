@@ -1,6 +1,14 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-  
+  const getApiUrl = (endpoint) => {
+    if (window.location.origin.startsWith('file://')) {
+      return `http://localhost:3000${endpoint}`;
+    }
+    if (window.location.port && window.location.port !== '3000' && window.location.hostname === 'localhost') {
+      return `http://localhost:3000${endpoint}`;
+    }
+    return endpoint;
+  };
 
   let currentLanguage = localStorage.getItem('kocg_lang') || 'en';
   let translations = {};
@@ -1005,7 +1013,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 2500);
     try {
-      const response = await fetch('/api/reviews', { signal: controller.signal });
+      const response = await fetch(getApiUrl('/api/reviews'), { signal: controller.signal });
       clearTimeout(timeoutId);
       if (!response.ok) throw new Error('Network error');
       const result = await response.json();
@@ -1165,7 +1173,7 @@ document.addEventListener('DOMContentLoaded', () => {
       reviewFeedback.textContent = '';
 
       try {
-        const response = await fetch('/api/reviews', {
+        const response = await fetch(getApiUrl('/api/reviews'), {
           method: 'POST',
           body: submissionData
         });
@@ -1277,7 +1285,7 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       try {
-        const response = await fetch('/api/quote', {
+        const response = await fetch(getApiUrl('/api/quote'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -1403,7 +1411,7 @@ document.addEventListener('DOMContentLoaded', () => {
       formData.append('resume', fileInput.files[0]);
 
       try {
-        const response = await fetch('/api/careers', {
+        const response = await fetch(getApiUrl('/api/careers'), {
           method: 'POST',
           body: formData
         });
