@@ -950,7 +950,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) {
+      if (e.target === lightbox || e.target.classList.contains('lightbox-content') || e.target.classList.contains('lightbox-media')) {
         lightbox.classList.remove('active');
         lightbox.setAttribute('aria-hidden', 'true');
       }
@@ -1846,11 +1846,6 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
               <span class="zoom-overlay-text">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
             </div>
-          </div>
-          <div class="featured-card-info" style="margin-top: 1.25rem;">
-            <span class="eyebrow" style="font-size: 0.8rem; letter-spacing: 0.05em; color: var(--accent-metallic); text-transform: uppercase; font-weight: 600;">${getCategoryName(project.category, lang)}</span>
-            <h3 class="featured-card-title mt-1" style="font-size: 1.15rem; font-weight: 600; color: var(--accent-bright);">${data.title}</h3>
-            <p class="featured-card-desc mt-2" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; font-weight: 300;">${data.desc}</p>
           </div>
         </div>
       `;
