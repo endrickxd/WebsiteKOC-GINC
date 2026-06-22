@@ -1823,6 +1823,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const galleryGridEl = document.getElementById('gallery-grid');
     if (!galleryGridEl) return;
 
+    const getCategoryName = (cat, l) => {
+      const cats = {
+        en: { curtain: "Curtain Walls", storefront: "Storefronts", glass: "Glass Systems", panels: "Metal Panels", custom: "Specialized" },
+        es: { curtain: "Muros Cortina", storefront: "Frentes Comerciales", glass: "Sistemas de Vidrio", panels: "Paneles Metálicos", custom: "Especiales" }
+      };
+      return cats[l]?.[cat] || cat;
+    };
+
     let html = '';
     allProjects.forEach((project, idx) => {
       if (filter !== 'all' && project.category !== filter) return;
@@ -1831,13 +1839,18 @@ document.addEventListener('DOMContentLoaded', () => {
       html += `
         <div class="featured-card gallery-item-modern gallery-card" data-index="${idx}" data-category="${project.category}" style="opacity: 0; transform: translateY(20px);">
           <div class="portfolio-image-wrapper" data-index="${idx}" style="cursor: pointer;">
-            <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${project.imgId}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${(idx % 5) + 1}.jpg';">
+            <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${project.imgId}.jpeg" alt="${data.title}" class="portfolio-image" loading="lazy" onerror="this.onerror=null; this.src='assets/project${(idx % 5) + 1}.jpg';">
             <div class="portfolio-hover-overlay">
               <div class="zoom-icon-circle">
                 <i class="ph-light ph-magnifying-glass-plus"></i>
               </div>
               <span class="zoom-overlay-text">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
             </div>
+          </div>
+          <div class="featured-card-info" style="margin-top: 1.25rem;">
+            <span class="eyebrow" style="font-size: 0.8rem; letter-spacing: 0.05em; color: var(--accent-metallic); text-transform: uppercase; font-weight: 600;">${getCategoryName(project.category, lang)}</span>
+            <h3 class="featured-card-title mt-1" style="font-size: 1.15rem; font-weight: 600; color: var(--accent-bright);">${data.title}</h3>
+            <p class="featured-card-desc mt-2" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; font-weight: 300;">${data.desc}</p>
           </div>
         </div>
       `;
@@ -1881,6 +1894,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.renderGallery(currentLanguage, 'all');
+  }
+
+  const ceoSlides = document.querySelectorAll('.ceo-slide');
+  if (ceoSlides.length > 0) {
+    let currentCeoSlide = 0;
+    setInterval(() => {
+      ceoSlides[currentCeoSlide].classList.remove('active');
+      currentCeoSlide = (currentCeoSlide + 1) % ceoSlides.length;
+      ceoSlides[currentCeoSlide].classList.add('active');
+    }, 4000);
   }
 
 });

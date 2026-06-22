@@ -77,13 +77,12 @@
     "custom": "Especiales"
   },
   "team": {
-    "tag": "Liderazgo y Fuerza de Campo",
-    "title": "Los Expertos Detrás de la Estructura",
-    "subtitle": "Nuestro equipo aporta décadas de experiencia combinada en ingeniería, instalación y gestión de proyectos.",
-    "t1_role": "Director Ejecutivo",
-    "t2_role": "Director de Operaciones de Campo",
-    "t3_role": "Ingeniero Estructural Principal",
-    "t4_role": "Estimador Senior y Director de Proyectos"
+    "tag": "Liderazgo y Visión",
+    "title": "Perfil Ejecutivo",
+    "subtitle": "Descubra la experiencia y la visión que impulsan las obras maestras estructurales de KOC&G INC.",
+    "ceo_name": "Cesar Almendarez",
+    "ceo_role": "Director Ejecutivo y Fundador",
+    "ceo_desc": "Cesar Almendarez es el líder visionario y fundador de KOC&G INC. Con más de 25 años de experiencia práctica en ingeniería estructural y acristalamiento arquitectónico, Cesar ha dirigido la instalación de algunas de las fachadas de vidrio y aluminio más icónicas de la región. Su dedicación a la integridad estructural, la seguridad y la estética del diseño moderno guía la misión de KOC&G INC para dar forma a los horizontes del futuro."
   },
   "reviews": {
     "tag": "Comentarios de Clientes",
