@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
       services: { tag: "What We Do", title: "Architectural Glazing Systems", subtitle: "We specialize in the engineering, fabrication, and installation of premium commercial envelope systems.", s1_title: "Glass Systems", s1_desc: "High-performance double/triple glazed units, structural glass fins, spider fittings, glass canopies, and safety glass solutions tailored for optimal thermal insulation.", s2_title: "Curtain Wall Systems", s2_desc: "Unitized and stick-built aluminum curtain walls engineered to handle high wind-loads, thermal expansion, and seismic activities for commercial skyscrapers.", s3_title: "Storefront Systems", s3_desc: "Premium aluminum storefront entrances, heavy-duty commercial doors, and automated entryway systems that elevate street-level design and customer experience.", s4_title: "Panel Systems", s4_desc: "Aluminum Composite Panels (ACM/ACP), rainscreen cladding, and insulated metal panels providing thermal envelopes and sleek, modern building facades.", s5_title: "Specialized Work", s5_desc: "Custom interior glass partitions, glass balustrades, skylights, acoustic glazing, and complex architectural metal works demanding bespoke field engineering." },
       featured: { tag: "Featured Works", title: "Precision Architecture", subtitle: "Discover our handpicked architectural glass and aluminum milestones, randomized on every visit." },
       portfolio: { tag: "Our Work", title: "Iconic Structural Milestones", subtitle: "Explore our recently completed commercial and high-end residential architectural installations.", item1_title: "Skyline Heights Corporate Tower", item1_desc: "Unitized glass curtain wall system with thermal break.", item2_title: "Metropolitan Retail Center", item2_desc: "High-traffic structural storefront and automated entrance doors.", item3_title: "The Glass Pavilion", item3_desc: "Bespoke structural glass fins and heavy-duty steel spider fittings.", item4_title: "Apex Innovation Campus", item4_desc: "Rainscreen ACM cladding panels and insulated metal facades." },
-      team: { tag: "Leadership & Vision", title: "Executive Spotlight", subtitle: "Discover the expertise and vision driving KOC&G INC's structural masterpieces.", ceo_name: "Cesar Almendarez", ceo_role: "Chief Executive Officer & Founder", ceo_desc: "Cesar is the CEO and is passionate about his work." },
+      team: { tag: "Leadership & Vision", title: "Executive Spotlight", subtitle: "Discover the expertise and vision driving KOC&G INC's structural masterpieces.", ceo_name: "Cesar Almendarez", ceo_role: "Chief Executive Officer & Founder", ceo_desc: "Cesar is the CEO of KOC&G INC and a leader passionate about his work. He focuses on guiding his team with excellence, ensuring success and the highest quality in every glazing and aluminum project." },
       reviews: { tag: "Client Feedback", title: "Trusted by Building Leaders", subtitle: "Here is what general contractors and architectural firms say about KOC&G INC.", empty: "No reviews submitted yet. Be the first to leave one!", write_title: "Leave a Review", label_name: "Full Name / Company", label_stars: "Rating", label_comment: "Review Message", submit: "Submit Review", success: "Review submitted successfully! Thank you.", error: "Failed to submit review. Please try again." },
       quote_form: { tag: "Request Pricing", title: "Initiate Your Project", subtitle: "Send us your specifications, and our estimation team will reach out with a detailed quote.", label_name: "Full Name / Company Name", label_email: "Email Address", label_phone: "Phone Number", label_type: "Project Glazing Type", opt_select: "Select a system type...", opt_glass: "Glass Systems", opt_curtain: "Curtain Wall Systems", opt_storefront: "Storefront Systems", opt_panel: "Metal Panel Systems", opt_custom: "Custom / Specialized Work", label_msg: "Project Scope & Details", btn_submit: "Request Quote", sending: "Transmitting request...", success: "Quote request submitted successfully! Our estimation team will review your files and contact you shortly.", error: "Error transmitting request. Please check your network or try again." },
       careers: { tag: "Join the Elite", title: "Build Your Future With Us", subtitle: "We are seeking certified ironworkers, glaziers, estimators, and project managers to join our ranks.", label_name: "Full Name", label_email: "Email Address", label_phone: "Phone Number", label_position: "Desired Position", opt_glazier: "Glazier / Installer", opt_foreman: "Field Foreman", opt_estimator: "Estimator / Project Manager", opt_helper: "Apprentice / Laborer", label_msg: "Cover Letter / Background", label_resume: "Resume (PDF format only, Max 5MB)", btn_submit: "Submit Application", success: "Application uploaded and emailed successfully! Our HR manager will get back to you.", error: "Failed to upload application. Ensure file is a PDF under 5MB." },
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
       services: { tag: "Qué Hacemos", title: "Sistemas de Acristalamiento Arquitectónico", subtitle: "Nos especializamos en la ingeniería, fabricación e instalación de sistemas de envolventes comerciales premium.", s1_title: "Sistemas de Vidrio", s1_desc: "Unidades de doble y triple acristalamiento de alto rendimiento, costillas de vidrio estructural, herrajes tipo araña (spider), marquesinas y soluciones de vidrio de seguridad a la medida para aislamiento térmico.", s2_title: "Muros Cortina (Curtain Walls)", s2_desc: "Muros cortina de aluminio unitizados y de sistema stick, diseñados para soportar grandes cargas de viento, expansión térmica y movimientos sísmicos en rascacielos comerciales.", s3_title: "Fachadas Comerciales (Storefronts)", s3_desc: "Accesos comerciales de aluminio premium, puertas de uso pesado y sistemas de entrada automatizados que elevan el diseño a nivel de calle y mejoran la experiencia del cliente.", s4_title: "Sistemas de Paneles", s4_desc: "Paneles de Aluminio Compuesto (ACM/ACP), revestimientos ventilados y paneles metálicos aislantes que proporcionan envolventes térmicos y fachadas modernas y elegantes.", s5_title: "Trabajos Especializados", s5_desc: "Particiones de vidrio interiores a medida, barandillas de vidrio, claraboyas, acristalamiento acústico y complejos trabajos metálicos arquitectónicos que exigen ingeniería de campo personalizada." },
       featured: { tag: "Proyectos Destacados", title: "Arquitectura de Precisión", subtitle: "Descubre nuestros hitos arquitectónicos en vidrio y aluminio seleccionados especialmente, aleatorios en cada visita." },
       portfolio: { tag: "Nuestro Trabajo", title: "Hitos Estructurales Icónicos", subtitle: "Explore nuestras instalaciones arquitectónicas residenciales de alta gama y comerciales completadas recientemente.", item1_title: "Torre Corporativa Skyline Heights", item1_desc: "Sistema de muro cortina de vidrio unitizado con rotura de puente térmico.", item2_title: "Centro Comercial Metropolitano", item2_desc: "Fachadas de locales comerciales estructurales de alto tráfico y puertas de acceso automáticas.", item3_title: "El Pabellón de Vidrio", item3_desc: "Costillas de vidrio estructural personalizadas y herrajes tipo araña de acero de alta resistencia.", item4_title: "Campus de Innovación Apex", item4_desc: "Paneles de revestimiento ACM ventilados y fachadas metálicas aislantes." },
-      team: { tag: "Liderazgo y Visión", title: "Perfil Ejecutivo", subtitle: "Descubra la experiencia y la visión que impulsan las obras maestras estructurales de KOC&G INC.", ceo_name: "Cesar Almendarez", ceo_role: "Director Ejecutivo y Fundador", ceo_desc: "Cesar es el CEO y es apasionado a su trabajo." },
+      team: { tag: "Liderazgo y Visión", title: "Perfil Ejecutivo", subtitle: "Descubra la experiencia y la visión que impulsan las obras maestras estructurales de KOC&G INC.", ceo_name: "Cesar Almendarez", ceo_role: "Director Ejecutivo y Fundador", ceo_desc: "Cesar es el CEO de KOC&G INC y es un líder apasionado por su trabajo. Se enfoca en guiar a su equipo con excelencia, asegurando el éxito y la máxima calidad en cada proyecto de acristalamiento y aluminio." },
       reviews: { tag: "Comentarios de Clientes", title: "Confianza de los Líderes de Construcción", subtitle: "Esto es lo que dicen las constructoras generales y las firmas de arquitectura sobre KOC&G INC.", empty: "No hay opiniones todavía. ¡Sé el primero en dejar una!", write_title: "Escribir una Opinión", label_name: "Nombre Completo / Empresa", label_stars: "Calificación", label_comment: "Mensaje de Opinión", submit: "Enviar Opinión", success: "¡Opinión enviada exitosamente! Muchas gracias.", error: "Error al enviar la opinión. Por favor, inténtelo de nuevo." },
       quote_form: { tag: "Solicitar Precios", title: "Inicie su Proyecto", subtitle: "Envíenos las especificaciones de su obra y nuestro equipo de estimaciones se pondrá en contacto con una cotización detallada.", label_name: "Nombre Completo / Empresa", label_email: "Correo Electrónico", label_phone: "Número de Teléfono", label_type: "Tipo de Sistema Requerido", opt_select: "Seleccione un tipo de sistema...", opt_glass: "Sistemas de Vidrio", opt_curtain: "Muros Cortina (Curtain Wall)", opt_storefront: "Fachadas Comerciales (Storefront)", opt_panel: "Sistemas de Paneles Metálicos", opt_custom: "Trabajos Especiales / Personalizados", label_msg: "Alcance y Detalles del Proyecto", btn_submit: "Solicitar Cotización", sending: "Transmitiendo solicitud...", success: "¡Solicitud de cotización enviada correctamente! Nuestro equipo de estimación revisará la información y se comunicará pronto.", error: "Error al transmitir la solicitud. Verifique su red o intente de nuevo." },
       careers: { tag: "Únete a la Élite", title: "Construye tu Futuro con Nosotros", subtitle: "Siempre buscamos montadores certificados, vidrieros, estimadores y directores de proyectos para unirse a nuestras filas.", label_name: "Nombre Completo", label_email: "Correo Electrónico", label_phone: "Número de Teléfono", label_position: "Posición Deseada", opt_glazier: "Vidriero / Instalador", opt_foreman: "Capataz de Campo", opt_estimator: "Estimador / Gerente de Proyectos", opt_helper: "Ayudante / Ayudante General", label_msg: "Carta de Presentación / Antecedentes", label_resume: "Currículum Vitae (Solo PDF, Máximo 5MB)", btn_submit: "Enviar Candidatura", success: "¡Candidatura y currículum enviados exitosamente! Nuestro director de Recursos Humanos se pondrá en contacto con usted.", error: "Error al cargar la solicitud. Asegúrese de que el archivo sea un PDF de menos de 5MB." },
@@ -740,18 +740,37 @@ document.addEventListener('DOMContentLoaded', () => {
   window.renderDynamicCarousel = function(lang) {
     if (!carousel) return;
     
+    const getCategoryName = (cat, l) => {
+      const cats = {
+        en: { curtain: "Curtain Walls", storefront: "Storefronts", glass: "Glass Systems", panels: "Metal Panels", custom: "Specialized" },
+        es: { curtain: "Muros Cortina", storefront: "Frentes Comerciales", glass: "Sistemas de Vidrio", panels: "Paneles Metálicos", custom: "Especiales" }
+      };
+      return cats[l]?.[cat] || cat;
+    };
+
     let html = '';
     for (let i = 1; i <= totalSlides; i++) {
       const data = getProjectData(i, lang);
       html += `
-        <div class="portfolio-card ${i === 1 ? 'active' : ''}" data-index="${i - 1}">
-          <div class="portfolio-image-wrapper" data-index="${i - 1}" style="cursor: pointer;">
-            <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${(i - 1) % 5 + 1}.jpg';">
-            <div class="portfolio-hover-overlay">
-              <div class="zoom-icon-circle">
-                <i class="ph-light ph-magnifying-glass-plus"></i>
+        <div class="portfolio-card card-outer ${i === 1 ? 'active' : ''}" data-index="${i - 1}">
+          <div class="card-inner p-3 relative overflow-hidden flex flex-col justify-between" style="box-shadow: none;">
+            <div class="portfolio-image-wrapper" data-index="${i - 1}" style="cursor: pointer; border: none; border-radius: 1.5rem; box-shadow: none;">
+              <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${(i - 1) % 5 + 1}.jpg';">
+              <div class="portfolio-hover-overlay">
+                <div class="zoom-icon-circle">
+                  <i class="ph-light ph-magnifying-glass-plus"></i>
+                </div>
+                <span class="zoom-overlay-text">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
               </div>
-              <span class="zoom-overlay-text">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
+            </div>
+            <div class="portfolio-card-meta mt-4 flex items-center justify-between" style="padding: 0.25rem 0.5rem 0.5rem 0.5rem;">
+              <div class="flex-col">
+                <span class="eyebrow" style="font-size: 0.75rem; color: var(--accent-metallic); text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em;">${getCategoryName(data.category, lang)}</span>
+                <h3 class="portfolio-card-title mt-1" style="font-size: 1.15rem; font-weight: 600; color: var(--accent-bright); margin: 0;">${data.title}</h3>
+              </div>
+              <div class="portfolio-card-arrow">
+                <i class="ph-light ph-arrow-up-right"></i>
+              </div>
             </div>
           </div>
         </div>
@@ -1476,8 +1495,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
       
       scrollElements.forEach(el => {
-        el.style.transition = 'none';
-        el.classList.add('in-view');
+        const hasCustomGsap = el.closest('#about') || el.closest('#featured-projects') || el.closest('#services') || el.closest('#portals') || el.closest('#contact') || el.closest('#reviews') || el.closest('#team') || el.classList.contains('hero-logo-showcase');
+        if (hasCustomGsap) {
+          el.style.transition = 'none';
+          el.classList.add('in-view');
+        } else {
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 85%',
+            onEnter: () => el.classList.add('in-view')
+          });
+        }
       });
 
       
@@ -1614,16 +1642,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
       
       if (document.querySelector('#team')) {
-        gsap.from('#team .team-card', {
+        gsap.from('#team .ceo-info', {
           scrollTrigger: {
             trigger: '#team',
             start: 'top 80%',
             toggleActions: 'play none none none'
           },
-          y: 40,
+          x: -50,
           opacity: 0,
           duration: 0.8,
-          stagger: 0.1,
+          ease: 'power2.out',
+          onComplete: function() {
+            gsap.set(this.targets(), { clearProps: 'transform,opacity' });
+          }
+        });
+        
+        gsap.from('#team .ceo-slideshow-container', {
+          scrollTrigger: {
+            trigger: '#team',
+            start: 'top 80%',
+            toggleActions: 'play none none none'
+          },
+          x: 50,
+          opacity: 0,
+          duration: 0.8,
           ease: 'power2.out',
           onComplete: function() {
             gsap.set(this.targets(), { clearProps: 'transform,opacity' });
@@ -1737,7 +1779,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
       
-      scrollElements.forEach(el => el.classList.add('in-view'));
+      scrollElements.forEach(el => {
+        const hasCustomGsap = el.closest('#about') || el.closest('#featured-projects') || el.closest('#services') || el.closest('#portals') || el.closest('#contact') || el.closest('#reviews') || el.closest('#team') || el.classList.contains('hero-logo-showcase');
+        if (hasCustomGsap) {
+          el.classList.add('in-view');
+        }
+      });
       
       ScrollTrigger.refresh();
     } else {

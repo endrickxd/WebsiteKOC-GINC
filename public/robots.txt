@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://websitekoc-ginc.onrender.com/sitemap.xml
