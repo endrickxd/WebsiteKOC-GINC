@@ -98,7 +98,12 @@
     "error": "Error al enviar la opinión. Por favor, inténtelo de nuevo.",
     "label_photo": "Fotografía del Trabajo (Opcional)",
     "upload_prompt": "Arrastre una foto aquí o busque",
-    "close_btn": "Cerrar"
+    "close_btn": "Cerrar",
+    "sort_label": "Ordenar por:",
+    "sort_recent": "Más recientes",
+    "sort_oldest": "Más antiguas",
+    "sort_highest": "Mejor valoración",
+    "sort_lowest": "Peor valoración"
   },
   "quote_form": {
     "tag": "Solicitar Precios",

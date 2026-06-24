@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
       featured: { tag: "Featured Works", title: "Precision Architecture", subtitle: "Discover our handpicked architectural glass and aluminum milestones, randomized on every visit." },
       portfolio: { tag: "Our Work", title: "Iconic Structural Milestones", subtitle: "Explore our recently completed commercial and high-end residential architectural installations.", item1_title: "Skyline Heights Corporate Tower", item1_desc: "Unitized glass curtain wall system with thermal break.", item2_title: "Metropolitan Retail Center", item2_desc: "High-traffic structural storefront and automated entrance doors.", item3_title: "The Glass Pavilion", item3_desc: "Bespoke structural glass fins and heavy-duty steel spider fittings.", item4_title: "Apex Innovation Campus", item4_desc: "Rainscreen ACM cladding panels and insulated metal facades." },
       team: { tag: "Leadership & Vision", title: "Executive Spotlight", subtitle: "Discover the expertise and vision driving KOC&G INC's structural masterpieces.", ceo_name: "Cesar Almendarez", ceo_role: "Chief Executive Officer & Founder", ceo_desc: "Cesar is the CEO of KOC&G INC and a leader passionate about his work. He focuses on guiding his team with excellence, ensuring success and the highest quality in every glazing and aluminum project." },
-      reviews: { tag: "Client Feedback", title: "Trusted by Building Leaders", subtitle: "Here is what general contractors and architectural firms say about KOC&G INC.", empty: "No reviews submitted yet. Be the first to leave one!", write_title: "Leave a Review", label_name: "Full Name / Company", label_stars: "Rating", label_comment: "Review Message", submit: "Submit Review", success: "Review submitted successfully! Thank you.", error: "Failed to submit review. Please try again." },
+      reviews: { tag: "Client Feedback", title: "Trusted by Building Leaders", subtitle: "Here is what general contractors and architectural firms say about KOC&G INC.", empty: "No reviews submitted yet. Be the first to leave one!", write_title: "Leave a Review", label_name: "Full Name / Company", label_stars: "Rating", label_comment: "Review Message", submit: "Submit Review", success: "Review submitted successfully! Thank you.", error: "Failed to submit review. Please try again.", sort_label: "Sort by:", sort_recent: "Most recent", sort_oldest: "Oldest", sort_highest: "Highest rating", sort_lowest: "Lowest rating" },
       quote_form: { tag: "Request Pricing", title: "Initiate Your Project", subtitle: "Send us your specifications, and our estimation team will reach out with a detailed quote.", label_name: "Full Name / Company Name", label_email: "Email Address", label_phone: "Phone Number", label_type: "Project Glazing Type", opt_select: "Select a system type...", opt_glass: "Glass Systems", opt_curtain: "Curtain Wall Systems", opt_storefront: "Storefront Systems", opt_panel: "Metal Panel Systems", opt_custom: "Custom / Specialized Work", label_msg: "Project Scope & Details", btn_submit: "Request Quote", sending: "Transmitting request...", success: "Quote request submitted successfully! Our estimation team will review your files and contact you shortly.", error: "Error transmitting request. Please check your network or try again." },
       careers: { tag: "Join the Elite", title: "Build Your Future With Us", subtitle: "We are seeking certified ironworkers, glaziers, estimators, and project managers to join our ranks.", label_name: "Full Name", label_email: "Email Address", label_phone: "Phone Number", label_position: "Desired Position", opt_glazier: "Glazier / Installer", opt_foreman: "Field Foreman", opt_estimator: "Estimator / Project Manager", opt_helper: "Apprentice / Laborer", label_msg: "Cover Letter / Background", label_resume: "Resume (PDF format only, Max 5MB)", btn_submit: "Submit Application", success: "Application uploaded and emailed successfully! Our HR manager will get back to you.", error: "Failed to upload application. Ensure file is a PDF under 5MB." },
       contact: { tag: "Get In Touch", title: "Let's Collaborate", subtitle: "Contact us via email, phone, or WhatsApp.", phone_title: "Call Direct", phone_desc: "+1 (555) 987-6543", email_title: "Project Bids & Inquiries", email_desc: "info@kocginc.com", whatsapp_title: "WhatsApp Chat", whatsapp_desc: "Chat with an Expert" },
@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
       featured: { tag: "Proyectos Destacados", title: "Arquitectura de Precisión", subtitle: "Descubre nuestros hitos arquitectónicos en vidrio y aluminio seleccionados especialmente, aleatorios en cada visita." },
       portfolio: { tag: "Nuestro Trabajo", title: "Hitos Estructurales Icónicos", subtitle: "Explore nuestras instalaciones arquitectónicas residenciales de alta gama y comerciales completadas recientemente.", item1_title: "Torre Corporativa Skyline Heights", item1_desc: "Sistema de muro cortina de vidrio unitizado con rotura de puente térmico.", item2_title: "Centro Comercial Metropolitano", item2_desc: "Fachadas de locales comerciales estructurales de alto tráfico y puertas de acceso automáticas.", item3_title: "El Pabellón de Vidrio", item3_desc: "Costillas de vidrio estructural personalizadas y herrajes tipo araña de acero de alta resistencia.", item4_title: "Campus de Innovación Apex", item4_desc: "Paneles de revestimiento ACM ventilados y fachadas metálicas aislantes." },
       team: { tag: "Liderazgo y Visión", title: "Perfil Ejecutivo", subtitle: "Descubra la experiencia y la visión que impulsan las obras maestras estructurales de KOC&G INC.", ceo_name: "Cesar Almendarez", ceo_role: "Director Ejecutivo y Fundador", ceo_desc: "Cesar es el CEO de KOC&G INC y es un líder apasionado por su trabajo. Se enfoca en guiar a su equipo con excelencia, asegurando el éxito y la máxima calidad en cada proyecto de acristalamiento y aluminio." },
-      reviews: { tag: "Comentarios de Clientes", title: "Confianza de los Líderes de Construcción", subtitle: "Esto es lo que dicen las constructoras generales y las firmas de arquitectura sobre KOC&G INC.", empty: "No hay opiniones todavía. ¡Sé el primero en dejar una!", write_title: "Escribir una Opinión", label_name: "Nombre Completo / Empresa", label_stars: "Calificación", label_comment: "Mensaje de Opinión", submit: "Enviar Opinión", success: "¡Opinión enviada exitosamente! Muchas gracias.", error: "Error al enviar la opinión. Por favor, inténtelo de nuevo." },
+      reviews: { tag: "Comentarios de Clientes", title: "Confianza de los Líderes de Construcción", subtitle: "Esto es lo que dicen las constructoras generales y las firmas de arquitectura sobre KOC&G INC.", empty: "No hay opiniones todavía. ¡Sé el primero en dejar una!", write_title: "Escribir una Opinión", label_name: "Nombre Completo / Empresa", label_stars: "Calificación", label_comment: "Mensaje de Opinión", submit: "Enviar Opinión", success: "¡Opinión enviada exitosamente! Muchas gracias.", error: "Error al enviar la opinión. Por favor, inténtelo de nuevo.", sort_label: "Ordenar por:", sort_recent: "Más recientes", sort_oldest: "Más antiguas", sort_highest: "Mejor valoración", sort_lowest: "Peor valoración" },
       quote_form: { tag: "Solicitar Precios", title: "Inicie su Proyecto", subtitle: "Envíenos las especificaciones de su obra y nuestro equipo de estimaciones se pondrá en contacto con una cotización detallada.", label_name: "Nombre Completo / Empresa", label_email: "Correo Electrónico", label_phone: "Número de Teléfono", label_type: "Tipo de Sistema Requerido", opt_select: "Seleccione un tipo de sistema...", opt_glass: "Sistemas de Vidrio", opt_curtain: "Muros Cortina (Curtain Wall)", opt_storefront: "Fachadas Comerciales (Storefront)", opt_panel: "Sistemas de Paneles Metálicos", opt_custom: "Trabajos Especiales / Personalizados", label_msg: "Alcance y Detalles del Proyecto", btn_submit: "Solicitar Cotización", sending: "Transmitiendo solicitud...", success: "¡Solicitud de cotización enviada correctamente! Nuestro equipo de estimación revisará la información y se comunicará pronto.", error: "Error al transmitir la solicitud. Verifique su red o intente de nuevo." },
       careers: { tag: "Únete a la Élite", title: "Construye tu Futuro con Nosotros", subtitle: "Siempre buscamos montadores certificados, vidrieros, estimadores y directores de proyectos para unirse a nuestras filas.", label_name: "Nombre Completo", label_email: "Correo Electrónico", label_phone: "Número de Teléfono", label_position: "Posición Deseada", opt_glazier: "Vidriero / Instalador", opt_foreman: "Capataz de Campo", opt_estimator: "Estimador / Gerente de Proyectos", opt_helper: "Ayudante / Ayudante General", label_msg: "Carta de Presentación / Antecedentes", label_resume: "Currículum Vitae (Solo PDF, Máximo 5MB)", btn_submit: "Enviar Candidatura", success: "¡Candidatura y currículum enviados exitosamente! Nuestro director de Recursos Humanos se pondrá en contacto con usted.", error: "Error al cargar la solicitud. Asegúrese de que el archivo sea un PDF de menos de 5MB." },
       contact: { tag: "Póngase en Contacto", title: "Colaboremos", subtitle: "Contáctenos por correo, teléfono o WhatsApp.", phone_title: "Llamada Directa", phone_desc: "+1 (555) 987-6543", email_title: "Licitaciones y Consultas", email_desc: "info@kocginc.com", whatsapp_title: "Chat de WhatsApp", whatsapp_desc: "Habla con un Experto" },
@@ -1010,6 +1010,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const reviewFeedback = document.getElementById('review-feedback');
 
   
+  let activeReviews = [];
+  const reviewsSortSelect = document.getElementById('reviews-sort');
+
+  if (reviewsSortSelect) {
+    reviewsSortSelect.addEventListener('change', () => {
+      sortAndRenderReviews();
+    });
+  }
+
   async function fetchReviews() {
     if (!reviewsFeed) return;
     const controller = new AbortController();
@@ -1020,12 +1029,45 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!response.ok) throw new Error('Network error');
       const result = await response.json();
       if (!result || !result.success) throw new Error('Invalid response');
-      renderReviews(result.data);
+      const dbReviews = result.data || [];
+      const uniqueMockReviews = localMockReviews.filter(mock => 
+        !dbReviews.some(db => db.name === mock.name && db.comment === mock.comment)
+      );
+      activeReviews = [...dbReviews, ...uniqueMockReviews];
+      sortAndRenderReviews();
     } catch (error) {
       clearTimeout(timeoutId);
       console.warn('[Reviews] Backend offline or blocked by CORS. Loading local mock reviews.');
-      renderReviews(localMockReviews);
+      activeReviews = [...localMockReviews];
+      sortAndRenderReviews();
     }
+  }
+
+  function sortAndRenderReviews() {
+    const sortBy = reviewsSortSelect ? reviewsSortSelect.value : 'recent';
+    const sorted = [...activeReviews];
+    
+    if (sortBy === 'recent') {
+      sorted.sort((a, b) => new Date(b.date) - new Date(a.date));
+    } else if (sortBy === 'oldest') {
+      sorted.sort((a, b) => new Date(a.date) - new Date(b.date));
+    } else if (sortBy === 'highest') {
+      sorted.sort((a, b) => b.stars - a.stars || new Date(b.date) - new Date(a.date));
+    } else if (sortBy === 'lowest') {
+      sorted.sort((a, b) => a.stars - b.stars || new Date(b.date) - new Date(a.date));
+    }
+    
+    const countEl = document.getElementById('reviews-count');
+    if (countEl) {
+      const count = sorted.length;
+      if (currentLanguage === 'es') {
+        countEl.textContent = count === 1 ? '1 reseña' : `${count} reseñas`;
+      } else {
+        countEl.textContent = count === 1 ? '1 review' : `${count} reviews`;
+      }
+    }
+    
+    renderReviews(sorted);
   }
 
   function renderReviews(reviewsList) {
@@ -1227,7 +1269,8 @@ document.addEventListener('DOMContentLoaded', () => {
               date: new Date().toISOString()
             };
             localMockReviews.unshift(simulatedReview);
-            renderReviews(localMockReviews);
+            activeReviews = [...localMockReviews];
+            sortAndRenderReviews();
             
             reviewForm.reset();
             if (reviewFilenameDisplay) reviewFilenameDisplay.textContent = '';
@@ -1244,7 +1287,8 @@ document.addEventListener('DOMContentLoaded', () => {
             date: new Date().toISOString()
           };
           localMockReviews.unshift(simulatedReview);
-          renderReviews(localMockReviews);
+          activeReviews = [...localMockReviews];
+          sortAndRenderReviews();
           
           reviewForm.reset();
           if (reviewFilenameDisplay) reviewFilenameDisplay.textContent = '';

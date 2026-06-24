@@ -388,6 +388,18 @@
     <div class="reviews-split-grid mt-16">
       
       <div class="reviews-list-container flex-col">
+        <div class="reviews-filter-bar flex items-center justify-between mb-6 animate-on-scroll" style="padding-bottom: 1rem; border-bottom: 1px solid var(--border-glass);">
+          <span class="reviews-count text-sm opacity-70" id="reviews-count" style="font-weight: 300;">0 reviews</span>
+          <div class="filter-select-wrapper flex items-center gap-2">
+            <label for="reviews-sort" class="text-sm opacity-60" data-i18n="reviews.sort_label" style="font-weight: 300;">Sort by:</label>
+            <select id="reviews-sort" class="sort-select" style="background: rgba(5, 10, 17, 0.4); border: 1px solid var(--border-glass); color: var(--accent-bright); padding: 0.35rem 1.5rem 0.35rem 0.75rem; border-radius: 0.5rem; font-size: 0.85rem; font-family: inherit; cursor: pointer; outline: none; transition: border-color 0.3s ease; -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23c5a880%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><polyline points=%226 9 12 15 18 9%22></polyline></svg>'); background-repeat: no-repeat; background-position: right 0.5rem center; background-size: 1rem;">
+              <option value="recent" data-i18n="reviews.sort_recent" style="background: var(--bg-dark); color: var(--text-primary);">Most recent</option>
+              <option value="oldest" data-i18n="reviews.sort_oldest" style="background: var(--bg-dark); color: var(--text-primary);">Oldest</option>
+              <option value="highest" data-i18n="reviews.sort_highest" style="background: var(--bg-dark); color: var(--text-primary);">Highest rating</option>
+              <option value="lowest" data-i18n="reviews.sort_lowest" style="background: var(--bg-dark); color: var(--text-primary);">Lowest rating</option>
+            </select>
+          </div>
+        </div>
         <div id="reviews-feed" class="reviews-feed">
           <div class="reviews-loading">
             <div class="spinner"></div>

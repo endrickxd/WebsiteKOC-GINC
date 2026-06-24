@@ -98,7 +98,12 @@
     "error": "Failed to submit review. Please try again.",
     "label_photo": "Project Photograph (Optional)",
     "upload_prompt": "Drag photo here or browse",
-    "close_btn": "Close"
+    "close_btn": "Close",
+    "sort_label": "Sort by:",
+    "sort_recent": "Most recent",
+    "sort_oldest": "Oldest",
+    "sort_highest": "Highest rating",
+    "sort_lowest": "Lowest rating"
   },
   "quote_form": {
     "tag": "Request Pricing",
