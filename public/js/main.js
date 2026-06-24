@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   
-  initLanguage();
+
 
   
   
@@ -1475,7 +1475,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       
       scrollElements.forEach(el => {
-        const hasCustomGsap = el.closest('#about') || el.closest('#featured-projects') || el.closest('#services') || el.closest('#portals') || el.closest('#contact') || el.closest('#reviews') || el.closest('#team') || el.classList.contains('hero-logo-showcase');
+        const hasCustomGsap = el.closest('#about') || el.closest('#featured') || el.closest('#services') || el.closest('#portals') || el.closest('#contact') || el.closest('#reviews') || el.closest('#team') || el.classList.contains('hero-logo-showcase');
         if (hasCustomGsap) {
           el.style.transition = 'none';
           el.classList.add('in-view');
@@ -1541,11 +1541,11 @@ document.addEventListener('DOMContentLoaded', () => {
             start: 'top 80%',
             toggleActions: 'play none none none'
           },
-          y: 50,
+          y: 35,
           opacity: 0,
           duration: 0.8,
-          stagger: 0.15,
-          ease: 'power2.out',
+          stagger: 0.08,
+          ease: 'power3.out',
           onComplete: function() {
             gsap.set(this.targets(), { clearProps: 'transform,opacity' });
           }
@@ -1553,18 +1553,18 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       
-      if (document.querySelector('#featured-projects')) {
+      if (document.querySelector('#featured')) {
         gsap.from('#featured-grid .featured-card', {
           scrollTrigger: {
-            trigger: '#featured-projects',
+            trigger: '#featured',
             start: 'top 80%',
             toggleActions: 'play none none none'
           },
-          y: 40,
+          y: 35,
           opacity: 0,
           duration: 0.8,
-          stagger: 0.1,
-          ease: 'power2.out',
+          stagger: 0.08,
+          ease: 'power3.out',
           onComplete: function() {
             gsap.set(this.targets(), { clearProps: 'transform,opacity' });
           }
@@ -1579,11 +1579,11 @@ document.addEventListener('DOMContentLoaded', () => {
             start: 'top 80%',
             toggleActions: 'play none none none'
           },
-          y: 40,
+          y: 35,
           opacity: 0,
           duration: 0.8,
-          stagger: 0.1,
-          ease: 'power2.out',
+          stagger: 0.08,
+          ease: 'power3.out',
           onComplete: function() {
             gsap.set(this.targets(), { clearProps: 'transform,opacity' });
           }
@@ -1598,10 +1598,10 @@ document.addEventListener('DOMContentLoaded', () => {
             start: 'top 80%',
             toggleActions: 'play none none none'
           },
-          y: 40,
+          y: 35,
           opacity: 0,
-          duration: 1,
-          ease: 'power2.out'
+          duration: 0.9,
+          ease: 'power3.out'
         });
       }
 
@@ -1613,10 +1613,10 @@ document.addEventListener('DOMContentLoaded', () => {
             start: 'top 80%',
             toggleActions: 'play none none none'
           },
-          scale: 0.95,
+          scale: 0.97,
           opacity: 0,
-          duration: 1,
-          ease: 'power2.out'
+          duration: 0.9,
+          ease: 'power3.out'
         });
       }
 
@@ -1628,10 +1628,10 @@ document.addEventListener('DOMContentLoaded', () => {
             start: 'top 80%',
             toggleActions: 'play none none none'
           },
-          x: -50,
+          x: -35,
           opacity: 0,
           duration: 0.8,
-          ease: 'power2.out',
+          ease: 'power3.out',
           onComplete: function() {
             gsap.set(this.targets(), { clearProps: 'transform,opacity' });
           }
@@ -1643,10 +1643,10 @@ document.addEventListener('DOMContentLoaded', () => {
             start: 'top 80%',
             toggleActions: 'play none none none'
           },
-          x: 50,
+          x: 35,
           opacity: 0,
           duration: 0.8,
-          ease: 'power2.out',
+          ease: 'power3.out',
           onComplete: function() {
             gsap.set(this.targets(), { clearProps: 'transform,opacity' });
           }
@@ -1661,10 +1661,10 @@ document.addEventListener('DOMContentLoaded', () => {
             start: 'top 80%',
             toggleActions: 'play none none none'
           },
-          x: -40,
+          x: -30,
           opacity: 0,
           duration: 0.8,
-          ease: 'power2.out'
+          ease: 'power3.out'
         });
         
         gsap.from('#reviews .add-review-card', {
@@ -1673,10 +1673,10 @@ document.addEventListener('DOMContentLoaded', () => {
             start: 'top 80%',
             toggleActions: 'play none none none'
           },
-          x: 40,
+          x: 30,
           opacity: 0,
           duration: 0.8,
-          ease: 'power2.out'
+          ease: 'power3.out'
         });
       }
 
@@ -1688,11 +1688,11 @@ document.addEventListener('DOMContentLoaded', () => {
             start: 'top 80%',
             toggleActions: 'play none none none'
           },
-          y: 40,
+          y: 35,
           opacity: 0,
           duration: 0.8,
-          stagger: 0.15,
-          ease: 'power2.out',
+          stagger: 0.08,
+          ease: 'power3.out',
           onComplete: function() {
             gsap.set(this.targets(), { clearProps: 'transform,opacity' });
           }
@@ -1707,11 +1707,11 @@ document.addEventListener('DOMContentLoaded', () => {
             start: 'top 85%',
             toggleActions: 'play none none none'
           },
-          y: 35,
+          y: 30,
           opacity: 0,
           duration: 0.8,
-          stagger: 0.15,
-          ease: 'power2.out',
+          stagger: 0.08,
+          ease: 'power3.out',
           onComplete: function() {
             gsap.set(this.targets(), { clearProps: 'transform,opacity' });
           }
@@ -1928,4 +1928,5 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4000);
   }
 
+  initLanguage();
 });
