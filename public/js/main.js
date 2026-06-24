@@ -740,36 +740,16 @@ document.addEventListener('DOMContentLoaded', () => {
   window.renderDynamicCarousel = function(lang) {
     if (!carousel) return;
     
-    const getCategoryName = (cat, l) => {
-      const cats = {
-        en: { curtain: "Curtain Walls", storefront: "Storefronts", glass: "Glass Systems", panels: "Metal Panels", custom: "Specialized" },
-        es: { curtain: "Muros Cortina", storefront: "Frentes Comerciales", glass: "Sistemas de Vidrio", panels: "Paneles Metálicos", custom: "Especiales" }
-      };
-      return cats[l]?.[cat] || cat;
-    };
-
     let html = '';
     for (let i = 1; i <= totalSlides; i++) {
       const data = getProjectData(i, lang);
       html += `
-        <div class="portfolio-card card-outer ${i === 1 ? 'active' : ''}" data-index="${i - 1}">
-          <div class="card-inner p-3 relative overflow-hidden flex flex-col justify-between" style="box-shadow: none;">
-            <div class="portfolio-image-wrapper" data-index="${i - 1}" style="cursor: pointer; border: none; border-radius: 1.5rem; box-shadow: none;">
-              <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${(i - 1) % 5 + 1}.jpg';">
-              <div class="portfolio-hover-overlay">
-                <div class="zoom-icon-circle">
-                  <i class="ph-light ph-magnifying-glass-plus"></i>
-                </div>
-                <span class="zoom-overlay-text">${lang === 'es' ? 'Ampliar' : 'Zoom'}</span>
-              </div>
-            </div>
-            <div class="portfolio-card-meta mt-4 flex items-center justify-between" style="padding: 0.25rem 0.5rem 0.5rem 0.5rem;">
-              <div class="flex-col">
-                <span class="eyebrow" style="font-size: 0.75rem; color: var(--accent-metallic); text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em;">${getCategoryName(data.category, lang)}</span>
-                <h3 class="portfolio-card-title mt-1" style="font-size: 1.15rem; font-weight: 600; color: var(--accent-bright); margin: 0;">${data.title}</h3>
-              </div>
-              <div class="portfolio-card-arrow">
-                <i class="ph-light ph-arrow-up-right"></i>
+        <div class="portfolio-card ${i === 1 ? 'active' : ''}" data-index="${i - 1}">
+          <div class="portfolio-image-wrapper" data-index="${i - 1}" style="cursor: pointer;">
+            <img src="https://raw.githubusercontent.com/endrickxd/kocg-assets/main/Project${data.imgId}.jpeg" alt="${data.title}" class="portfolio-image" onerror="this.onerror=null; this.src='assets/project${(i - 1) % 5 + 1}.jpg';">
+            <div class="portfolio-hover-overlay">
+              <div class="zoom-icon-circle">
+                <i class="ph-light ph-magnifying-glass-plus"></i>
               </div>
             </div>
           </div>
@@ -1642,7 +1622,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       
       if (document.querySelector('#team')) {
-        gsap.from('#team .ceo-info', {
+        gsap.from('#team .ceo-slideshow-container', {
           scrollTrigger: {
             trigger: '#team',
             start: 'top 80%',
@@ -1657,7 +1637,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
         
-        gsap.from('#team .ceo-slideshow-container', {
+        gsap.from('#team .ceo-info', {
           scrollTrigger: {
             trigger: '#team',
             start: 'top 80%',

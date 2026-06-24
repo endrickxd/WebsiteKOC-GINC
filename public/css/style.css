@@ -1372,7 +1372,7 @@ body.light-theme .video-player-wrapper.playing:hover .video-controls-overlay {
 
 @media (max-width: 991px) {
   .ceo-profile-container {
-    flex-direction: column-reverse;
+    flex-direction: column;
     gap: 3rem;
     align-items: center;
     text-align: center;
