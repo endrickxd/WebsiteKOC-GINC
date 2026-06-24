@@ -675,7 +675,7 @@ body.light-theme .btn-secondary:hover {
   padding: 1.5px;
   border-radius: 2rem;
   background: linear-gradient(135deg, var(--border-glass), rgba(255, 255, 255, 0.02));
-  transition: var(--transition-normal);
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-spring), background 0.4s var(--ease-spring);
 }
 
 body.light-theme .card-outer {
@@ -695,17 +695,24 @@ body.light-theme .card-inner {
 }
 
 .card-outer:hover {
+  transform: translateY(-5px);
   background: linear-gradient(135deg, var(--accent-metallic-glow), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 12px 30px rgba(5, 10, 17, 0.22), 0 0 15px var(--accent-metallic-glow);
 }
 
 body.light-theme .card-outer:hover {
   background: linear-gradient(135deg, var(--accent-metallic-glow), rgba(5, 10, 17, 0.02));
+  box-shadow: 0 12px 30px rgba(79, 99, 125, 0.12), 0 0 10px rgba(79, 99, 125, 0.05);
 }
 
 .card-outer:hover .card-inner {
   background: var(--bg-card-hover);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 4px 10px rgba(5, 10, 17, 0.1);
 }
 
+body.light-theme .card-outer:hover .card-inner {
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 4px 10px rgba(79, 99, 125, 0.05);
+}
 
 .icon-circle {
   display: flex;
@@ -719,11 +726,25 @@ body.light-theme .card-outer:hover {
   color: var(--accent-metallic);
   font-size: 1.8rem;
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.05);
+  transition: transform 0.4s var(--ease-spring), border-color 0.4s var(--ease-spring), color 0.4s var(--ease-spring), background-color 0.4s var(--ease-spring);
 }
 
 body.light-theme .icon-circle {
   background: rgba(79, 99, 125, 0.05);
   border-color: rgba(79, 99, 125, 0.15);
+}
+
+.card-outer:hover .icon-circle {
+  transform: scale(1.1) rotate(6deg);
+  border-color: var(--accent-metallic);
+  color: var(--accent-bright);
+  background-color: rgba(176, 196, 222, 0.15);
+}
+
+body.light-theme .card-outer:hover .icon-circle {
+  border-color: var(--accent-metallic);
+  color: var(--accent-bright);
+  background-color: rgba(79, 99, 125, 0.15);
 }
 
 
@@ -1782,29 +1803,64 @@ body.light-theme .upload-zone:hover .upload-inner {
 }
 
 .contact-item-card .card-inner {
-  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3.5rem 2rem !important;
+  background-color: rgba(8, 16, 28, 0.65);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
 }
 
 body.light-theme .contact-item-card .card-inner {
-  background: rgba(5, 10, 17, 0.01);
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 10px 30px rgba(5, 10, 17, 0.02);
+}
+
+.contact-item-card .icon-circle {
+  margin-right: 0;
+  margin-bottom: 1.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2.1rem;
+  background: rgba(176, 196, 222, 0.08);
+  border: 1px solid rgba(176, 196, 222, 0.15);
+}
+
+body.light-theme .contact-item-card .icon-circle {
+  background: rgba(79, 99, 125, 0.08);
+  border-color: rgba(79, 99, 125, 0.18);
+}
+
+.contact-item-card:hover .icon-circle {
+  transform: scale(1.1) rotate(6deg);
+  background-color: var(--accent-metallic-glow);
+  color: var(--accent-bright);
+}
+
+.contact-item-card:hover .contact-info-desc {
+  color: var(--accent-metallic);
 }
 
 .contact-info-title {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--accent-metallic);
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
 }
 
 .contact-info-desc {
-  font-size: 1.05rem;
-  font-weight: 400;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: var(--transition-normal);
 }
 
-.hover-link:hover {
-  color: var(--accent-metallic);
-  padding-left: 2px;
+.contact-item-card .hover-link:hover {
+  padding-left: 0;
 }
 
 .map-card {
@@ -2162,15 +2218,12 @@ body.light-theme .footer {
   }
 
   .contact-item-card .card-inner {
-    flex-direction: column;
-    text-align: center;
-    padding: 1.5rem !important;
+    padding: 2.25rem 1.5rem !important;
     gap: 1rem;
   }
 
   .contact-item-card .icon-circle {
-    margin-right: 0 !important;
-    margin-bottom: 0.5rem;
+    margin-bottom: 1rem;
   }
 
   .filter-bar {
