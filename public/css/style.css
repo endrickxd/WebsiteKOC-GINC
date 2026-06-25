@@ -1608,8 +1608,8 @@ body.light-theme .sort-select:hover {
 .form-input, .form-select {
   padding: 1rem 1.25rem;
   border-radius: 10px;
-  background-color: rgba(3, 6, 10, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #03060a;
+  border: 1px solid rgba(176, 196, 222, 0.25);
   color: var(--text-primary);
   font-size: 1.05rem;
   transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
@@ -1617,39 +1617,39 @@ body.light-theme .sort-select:hover {
 }
 
 body.light-theme .form-input, body.light-theme .form-select {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-color: rgba(5, 10, 17, 0.12);
+  background-color: #ffffff;
+  border-color: rgba(79, 99, 125, 0.25);
   color: var(--text-primary);
 }
 
 .form-input::placeholder {
-  color: rgba(240, 244, 249, 0.35);
+  color: rgba(240, 244, 249, 0.4);
 }
 
 body.light-theme .form-input::placeholder {
-  color: rgba(21, 30, 41, 0.45);
+  color: rgba(21, 30, 41, 0.5);
 }
 
 .form-input:hover, .form-select:hover {
-  border-color: rgba(176, 196, 222, 0.4);
-  background-color: rgba(3, 6, 10, 0.75);
+  border-color: rgba(176, 196, 222, 0.5);
+  background-color: #050a11;
 }
 
 body.light-theme .form-input:hover, body.light-theme .form-select:hover {
-  border-color: rgba(79, 99, 125, 0.4);
-  background-color: rgba(255, 255, 255, 1);
+  border-color: rgba(79, 99, 125, 0.5);
+  background-color: #ffffff;
 }
 
 .form-input:focus, .form-select:focus {
   border-color: var(--accent-metallic);
-  background-color: rgba(3, 6, 10, 0.85);
-  box-shadow: 0 0 12px rgba(176, 196, 222, 0.18);
+  background-color: #03060a;
+  box-shadow: 0 0 12px rgba(176, 196, 222, 0.22);
 }
 
 body.light-theme .form-input:focus, body.light-theme .form-select:focus {
   border-color: var(--accent-metallic);
-  background-color: rgba(255, 255, 255, 1);
-  box-shadow: 0 0 12px rgba(79, 99, 125, 0.18);
+  background-color: #ffffff;
+  box-shadow: 0 0 12px rgba(79, 99, 125, 0.22);
 }
 
 .form-select {
@@ -1745,12 +1745,12 @@ body.light-theme .portal-card:hover .card-inner {
 
 .form-card > .card-inner,
 .add-review-card > .card-inner {
-  background: rgba(8, 16, 28, 0.94);
+  background-color: #08101c;
 }
 
 body.light-theme .form-card > .card-inner,
 body.light-theme .add-review-card > .card-inner {
-  background: rgba(255, 255, 255, 0.98);
+  background-color: #ffffff;
 }
 
 .upload-zone {
@@ -1758,24 +1758,24 @@ body.light-theme .add-review-card > .card-inner {
 }
 
 .upload-inner {
-  background: rgba(3, 6, 10, 0.3) !important;
+  background-color: #050a11 !important;
   border: 1px dashed rgba(176, 196, 222, 0.35);
   border-radius: calc(2rem - 1.5px);
   transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
 body.light-theme .upload-inner {
-  background: rgba(255, 255, 255, 0.7) !important;
+  background-color: #f4f6f9 !important;
   border-color: rgba(79, 99, 125, 0.35);
 }
 
 .upload-zone:hover .upload-inner {
   border-color: var(--accent-metallic);
-  background: rgba(3, 6, 10, 0.5) !important;
+  background-color: #08101c !important;
 }
 
 body.light-theme .upload-zone:hover .upload-inner {
-  background: rgba(255, 255, 255, 1) !important;
+  background-color: #ffffff !important;
 }
 
 .upload-icon {
