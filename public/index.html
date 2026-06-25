@@ -331,16 +331,8 @@
     
     <div class="card-outer video-card-outer mt-16">
       <div class="card-inner p-3 flex-col">
-        <div class="video-player-wrapper">
-          <video 
-            id="company-video" 
-            class="company-video" 
-            poster="/assets/project1.jpg" 
-            src="https://assets.mixkit.co/videos/preview/mixkit-skyscrapers-in-a-modern-city-4318-large.mp4" 
-            loop 
-            muted 
-            playsinline>
-          </video>
+        <div class="video-player-wrapper" id="video-wrapper">
+          <div id="company-video-placeholder" class="company-video-placeholder"></div>
           
           <div class="video-controls-overlay" id="video-overlay">
             <button class="video-play-btn" id="video-play-btn" aria-label="Play Video">

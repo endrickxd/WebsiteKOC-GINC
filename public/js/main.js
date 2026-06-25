@@ -969,34 +969,41 @@ document.addEventListener('DOMContentLoaded', () => {
   
   
   
-  const video = document.getElementById('company-video');
   const videoOverlay = document.getElementById('video-overlay');
   const videoPlayBtn = document.getElementById('video-play-btn');
-  const videoWrapper = document.querySelector('.video-player-wrapper');
+  const videoWrapper = document.getElementById('video-wrapper');
 
-  if (video && videoOverlay && videoPlayBtn && videoWrapper) {
-    const togglePlay = (e) => {
+  if (videoOverlay && videoPlayBtn && videoWrapper) {
+    const playVideo = (e) => {
       e.stopPropagation();
-      if (video.paused) {
-        video.play();
-        videoWrapper.classList.add('playing');
-        videoPlayBtn.innerHTML = '<i class="ph-fill ph-pause"></i>';
-      } else {
-        video.pause();
-        videoWrapper.classList.remove('playing');
-        videoPlayBtn.innerHTML = '<i class="ph-fill ph-play"></i>';
+      videoWrapper.classList.add('playing');
+      
+      const iframe = document.createElement('iframe');
+      iframe.setAttribute('class', 'company-video');
+      iframe.setAttribute('id', 'company-video');
+      iframe.setAttribute('src', 'https://www.youtube.com/embed/x4nliPFUbnA?autoplay=1&rel=0&showinfo=0&controls=1');
+      iframe.setAttribute('title', 'KOC&G INC operations');
+      iframe.setAttribute('frameborder', '0');
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      iframe.setAttribute('allowfullscreen', 'true');
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.style.position = 'absolute';
+      iframe.style.top = '0';
+      iframe.style.left = '0';
+      
+      const placeholder = document.getElementById('company-video-placeholder');
+      if (placeholder) {
+        placeholder.remove();
       }
+      
+      videoWrapper.insertBefore(iframe, videoOverlay);
+      
+      videoOverlay.style.display = 'none';
     };
 
-    videoOverlay.addEventListener('click', togglePlay);
-    videoPlayBtn.addEventListener('click', togglePlay);
-    video.addEventListener('click', togglePlay);
-
-    
-    video.addEventListener('ended', () => {
-      videoWrapper.classList.remove('playing');
-      videoPlayBtn.innerHTML = '<i class="ph-fill ph-play"></i>';
-    });
+    videoOverlay.addEventListener('click', playVideo);
+    videoPlayBtn.addEventListener('click', playVideo);
   }
 
 

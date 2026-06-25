@@ -1262,6 +1262,14 @@ body.light-theme .lightbox {
   object-fit: cover;
 }
 
+.company-video-placeholder {
+  width: 100%;
+  height: 100%;
+  background: url('/assets/project1.jpg') center/cover no-repeat;
+  position: absolute;
+  inset: 0;
+}
+
 .video-controls-overlay {
   position: absolute;
   inset: 0;
