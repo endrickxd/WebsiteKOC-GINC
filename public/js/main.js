@@ -974,6 +974,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const videoWrapper = document.getElementById('video-wrapper');
 
   if (videoOverlay && videoPlayBtn && videoWrapper) {
+    const placeholder = document.getElementById('company-video-placeholder');
+    if (placeholder) {
+      const videoId = 'x4nliPFUbnA';
+      const maxResUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+      const hqUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+      const img = new Image();
+      img.onload = function() {
+        if (this.width > 120) {
+          placeholder.style.backgroundImage = `url('${maxResUrl}')`;
+        } else {
+          placeholder.style.backgroundImage = `url('${hqUrl}')`;
+        }
+      };
+      img.onerror = function() {
+        placeholder.style.backgroundImage = `url('${hqUrl}')`;
+      };
+      img.src = maxResUrl;
+    }
+
     const playVideo = (e) => {
       e.stopPropagation();
       videoWrapper.classList.add('playing');
@@ -986,15 +1005,16 @@ document.addEventListener('DOMContentLoaded', () => {
       iframe.setAttribute('frameborder', '0');
       iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
       iframe.setAttribute('allowfullscreen', 'true');
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       iframe.style.width = '100%';
       iframe.style.height = '100%';
       iframe.style.position = 'absolute';
       iframe.style.top = '0';
       iframe.style.left = '0';
       
-      const placeholder = document.getElementById('company-video-placeholder');
-      if (placeholder) {
-        placeholder.remove();
+      const placeholderEl = document.getElementById('company-video-placeholder');
+      if (placeholderEl) {
+        placeholderEl.remove();
       }
       
       videoWrapper.insertBefore(iframe, videoOverlay);
