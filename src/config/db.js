@@ -3,14 +3,31 @@ const path = require('path');
 const { Pool } = require('pg');
 
 const dbPath = path.resolve(__dirname, '../../database.sqlite');
-const usePostgres = !!process.env.DATABASE_URL;
+let connectionString = process.env.DATABASE_URL;
+
+if (connectionString) {
+  const protocol = 'postgresql://';
+  if (connectionString.startsWith(protocol)) {
+    const lastAtIndex = connectionString.lastIndexOf('@');
+    const firstColonAfterProtocol = connectionString.indexOf(':', protocol.length);
+    if (firstColonAfterProtocol !== -1 && lastAtIndex !== -1 && firstColonAfterProtocol < lastAtIndex) {
+      const user = connectionString.substring(protocol.length, firstColonAfterProtocol);
+      const rawPassword = connectionString.substring(firstColonAfterProtocol + 1, lastAtIndex);
+      const hostPart = connectionString.substring(lastAtIndex + 1);
+      const encodedPassword = rawPassword.includes('%') ? rawPassword : encodeURIComponent(rawPassword);
+      connectionString = `${protocol}${user}:${encodedPassword}@${hostPart}`;
+    }
+  }
+}
+
+const usePostgres = !!connectionString;
 
 let db = null;
 let pgPool = null;
 
 if (usePostgres) {
   pgPool = new Pool({
-    connectionString: process.env.DATABASE_URL,
+    connectionString: connectionString,
     ssl: {
       rejectUnauthorized: false
     }

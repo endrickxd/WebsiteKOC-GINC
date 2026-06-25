@@ -1242,6 +1242,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const submissionData = new FormData(reviewForm);
       reviewFeedback.className = 'form-feedback';
       reviewFeedback.textContent = '';
+      reviewFeedback.style.color = '';
 
       try {
         const response = await fetch(getApiUrl('/api/reviews'), {
@@ -1249,13 +1250,21 @@ document.addEventListener('DOMContentLoaded', () => {
           body: submissionData
         });
         
-        const result = await response.json();
+        let result;
+        try {
+          result = await response.json();
+        } catch (jsonErr) {}
         
-        if (!response.ok || !result.success) {
-          throw new Error(result.message || 'Failed to submit review.');
+        if (!response.ok) {
+          const errMsg = result && result.message ? result.message : (result && result.error ? result.error : 'Server error');
+          reviewFeedback.className = 'form-feedback error';
+          reviewFeedback.style.color = 'var(--accent-bright)';
+          reviewFeedback.textContent = errMsg;
+          return;
         }
 
         reviewFeedback.className = 'form-feedback success';
+        reviewFeedback.style.color = '';
         const msg = translations.reviews && translations.reviews.success ? translations.reviews.success : 'Review submitted successfully!';
         reviewFeedback.textContent = msg;
         if (window.triggerSuccessModal) {
@@ -1270,29 +1279,48 @@ document.addEventListener('DOMContentLoaded', () => {
         
         fetchReviews();
       } catch (error) {
-        console.warn('[-] Review API error. Simulating client-side submission.');
-        
-        reviewFeedback.className = 'form-feedback success';
-        const msg = translations.reviews && translations.reviews.success ? translations.reviews.success : 'Review submitted successfully!';
-        reviewFeedback.textContent = msg;
-        if (window.triggerSuccessModal) {
-          const title = currentLanguage === 'es' ? '¡Reseña Recibida!' : 'Review Submitted!';
-          window.triggerSuccessModal(title, msg);
-        }
-        
-        const nameVal = document.getElementById('review-name').value;
-        const starsVal = parseInt(starInput.value);
-        const commentVal = document.getElementById('review-comment').value;
-        const file = reviewFileInput ? reviewFileInput.files[0] : null;
+        if (error.name === 'TypeError') {
+          console.warn('[-] Network error. Simulating client-side submission.');
+          
+          reviewFeedback.className = 'form-feedback success';
+          const msg = translations.reviews && translations.reviews.success ? translations.reviews.success : 'Review submitted successfully!';
+          reviewFeedback.textContent = msg;
+          if (window.triggerSuccessModal) {
+            const title = currentLanguage === 'es' ? '¡Reseña Recibida!' : 'Review Submitted!';
+            window.triggerSuccessModal(title, msg);
+          }
+          
+          const nameVal = document.getElementById('review-name').value;
+          const starsVal = parseInt(starInput.value);
+          const commentVal = document.getElementById('review-comment').value;
+          const file = reviewFileInput ? reviewFileInput.files[0] : null;
 
-        if (file) {
-          const reader = new FileReader();
-          reader.onloadend = () => {
+          if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              const simulatedReview = {
+                name: nameVal,
+                stars: starsVal,
+                comment: commentVal,
+                image: reader.result,
+                date: new Date().toISOString()
+              };
+              localMockReviews.unshift(simulatedReview);
+              activeReviews = [...localMockReviews];
+              sortAndRenderReviews();
+              
+              reviewForm.reset();
+              if (reviewFilenameDisplay) reviewFilenameDisplay.textContent = '';
+              starBtns.forEach(b => b.classList.add('active'));
+              starInput.value = 5;
+            };
+            reader.readAsDataURL(file);
+          } else {
             const simulatedReview = {
               name: nameVal,
               stars: starsVal,
               comment: commentVal,
-              image: reader.result,
+              image: null,
               date: new Date().toISOString()
             };
             localMockReviews.unshift(simulatedReview);
@@ -1303,24 +1331,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (reviewFilenameDisplay) reviewFilenameDisplay.textContent = '';
             starBtns.forEach(b => b.classList.add('active'));
             starInput.value = 5;
-          };
-          reader.readAsDataURL(file);
+          }
         } else {
-          const simulatedReview = {
-            name: nameVal,
-            stars: starsVal,
-            comment: commentVal,
-            image: null,
-            date: new Date().toISOString()
-          };
-          localMockReviews.unshift(simulatedReview);
-          activeReviews = [...localMockReviews];
-          sortAndRenderReviews();
-          
-          reviewForm.reset();
-          if (reviewFilenameDisplay) reviewFilenameDisplay.textContent = '';
-          starBtns.forEach(b => b.classList.add('active'));
-          starInput.value = 5;
+          reviewFeedback.className = 'form-feedback error';
+          reviewFeedback.style.color = 'var(--accent-bright)';
+          reviewFeedback.textContent = error.message || 'An error occurred.';
         }
       }
     });
