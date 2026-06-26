@@ -1256,7 +1256,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (jsonErr) {}
         
         if (!response.ok) {
-          const errMsg = result && result.message ? result.message : (result && result.error ? result.error : 'Server error');
+          const errMsg = result && result.error ? `${result.message} (${result.error})` : (result && result.message ? result.message : 'Server error');
           reviewFeedback.className = 'form-feedback error';
           reviewFeedback.style.color = 'var(--accent-bright)';
           reviewFeedback.textContent = errMsg;
