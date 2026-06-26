@@ -8,10 +8,11 @@ exports.getReviews = async (req, res) => {
       data: reviews
     });
   } catch (error) {
-    console.error('[-] Error fetching reviews from SQLite:', error);
+    console.error('[-] Error fetching reviews:', error);
     return res.status(500).json({
       success: false,
-      message: 'An error occurred while fetching reviews.'
+      message: 'An error occurred while fetching reviews.',
+      error: error.message
     });
   }
 };
@@ -50,10 +51,11 @@ exports.createReview = async (req, res) => {
       data: newReview
     });
   } catch (error) {
-    console.error('[-] Error saving review to SQLite:', error);
+    console.error('[-] Error saving review:', error);
     return res.status(500).json({
       success: false,
-      message: 'An error occurred while saving your review. Please try again.'
+      message: 'An error occurred while saving your review. Please try again.',
+      error: error.message
     });
   }
 };

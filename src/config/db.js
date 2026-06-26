@@ -6,8 +6,14 @@ const dbPath = path.resolve(__dirname, '../../database.sqlite');
 let connectionString = process.env.DATABASE_URL;
 
 if (connectionString) {
-  const protocol = 'postgresql://';
-  if (connectionString.startsWith(protocol)) {
+  let protocol = 'postgresql://';
+  if (connectionString.startsWith('postgres://')) {
+    protocol = 'postgres://';
+  } else if (!connectionString.startsWith('postgresql://')) {
+    protocol = null;
+  }
+  
+  if (protocol) {
     const lastAtIndex = connectionString.lastIndexOf('@');
     const firstColonAfterProtocol = connectionString.indexOf(':', protocol.length);
     if (firstColonAfterProtocol !== -1 && lastAtIndex !== -1 && firstColonAfterProtocol < lastAtIndex) {
