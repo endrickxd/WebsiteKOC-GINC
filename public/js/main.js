@@ -399,7 +399,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let lastScrollY = window.pageYOffset;
-  const navOuter = document.querySelector('.nav-outer');
   const backToTopBtn = document.getElementById('back-to-top');
 
   if (backToTopBtn) {
