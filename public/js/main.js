@@ -398,10 +398,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  let lastScrollY = window.pageYOffset;
+  const navOuter = document.querySelector('.nav-outer');
+  const backToTopBtn = document.getElementById('back-to-top');
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  }
+
   const sections = document.querySelectorAll('section');
   window.addEventListener('scroll', () => {
     let current = '';
     const scrollY = window.pageYOffset;
+    
+    if (navOuter) {
+      if (scrollY > lastScrollY && scrollY > 100) {
+        navOuter.classList.add('nav-hidden');
+      } else {
+        navOuter.classList.remove('nav-hidden');
+      }
+    }
+    
+    if (backToTopBtn) {
+      if (scrollY > 300) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    }
+
+    lastScrollY = scrollY;
     
     sections.forEach(section => {
       const sectionTop = section.offsetTop - 150;
@@ -413,7 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     navLinks.forEach(link => {
       link.classList.remove('active');
-      if (link.getAttribute('href').slice(1) === current) {
+      if (link.getAttribute('href') && link.getAttribute('href').slice(1) === current) {
         link.classList.add('active');
       }
     });
